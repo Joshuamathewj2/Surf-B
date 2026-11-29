@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/ultron-banner.png" alt="Open Ultron: a red neural-sphere logo next to the word ULTRON" width="820">
+
 # Open Ultron
 
 ### Your own voice AI assistant, running on your PC, for $0.

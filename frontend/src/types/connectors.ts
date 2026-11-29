@@ -211,7 +211,7 @@ export const SOURCE_CATALOG: ConnectorMeta[] = [
       },
       {
         label: '(Optional) Set the app icon: in the left sidebar click "Basic Information" → scroll to "Display Information" → upload the Ultron logo',
-        url: 'https://github.com/open-jarvis/OpenJarvis/blob/main/assets/openjarvis-slack-icon.jpg',
+        url: 'https://github.com/codeWithNitish01/OpenUltron/blob/main/assets/ultron-slack-icon.png',
         urlLabel: 'Download icon',
       },
     ],
