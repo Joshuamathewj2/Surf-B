@@ -29,6 +29,23 @@
     },
     {
       "lockfile": "uv.lock",
+      "package": "orjson",
+      "version": "3.11.7",
+      "only_parents": {
+        "dspy": "3.5.0",
+        "lmnr": "0.7.42"
+      },
+      "advisories": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ],
+      "reason": "No patched orjson release exists; every version through 3.13.0 is affected. Its only locked parents are DSPy and lmnr (via OpenHands), installed only with the optional learning-dspy and openhands extras. Surf itself never imports orjson. This exact dependency remains tracked until upstream ships a fix.",
+      "upstream": "https://github.com/advisories/GHSA-8w9h-qcf8-jg86",
+      "expires": "2027-01-13"
+    },
+    {
+      "lockfile": "uv.lock",
       "package": "setuptools",
       "version": "80.10.2",
       "advisories": [

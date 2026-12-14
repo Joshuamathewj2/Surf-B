@@ -231,7 +231,7 @@ def test_missing_package_source_is_an_audit_error(tmp_path):
 def test_only_own_editable_project_is_excluded(tmp_path):
     path = tmp_path / "uv.lock"
     path.write_text(
-        '[[package]]\nname="openjarvis"\nsource={editable="."}\n'
+        '[[package]]\nname="surf"\nsource={editable="."}\n'
         '[[package]]\nname="example"\nversion="1.2.3"\nsource={registry="https://pypi.org/simple"}\n'
     )
     assert gate.lock_packages(path, "uv.lock") == [

@@ -122,8 +122,9 @@ jobs:
           # in the scanner container's actual Git configuration as well.
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           args=()
-          if [ -n "$BASELINE" ] && [ "$BASELINE" != 0000000000000000000000000000000000000000 ]; then
-            git cat-file -e "$BASELINE^{commit}"
+          # A force-push or rewritten history can leave the "before" commit
+          # unreachable; fall back to a full scan instead of failing.
+          if [ -n "$BASELINE" ] && [ "$BASELINE" != 0000000000000000000000000000000000000000 ]             && git cat-file -e "$BASELINE^{commit}" 2>/dev/null; then
             args+=(--baseline-commit "$BASELINE")
           fi
           semgrep scan --config=p/python --config=p/security-audit --error --strict \
