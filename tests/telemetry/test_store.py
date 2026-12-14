@@ -208,7 +208,6 @@ class TestTelemetryStore:
         store.close()
 
 
-
 class TestTelemetryRecordFields:
     def test_tokens_per_joule_field_exists(self):
         rec = TelemetryRecord(timestamp=1.0, model_id="test")

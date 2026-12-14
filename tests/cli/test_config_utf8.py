@@ -89,7 +89,6 @@ def test_tunnel_status_reads_utf8_config(tmp_path: Path) -> None:
     assert "https://example.test" in result.output
 
 
-
 def test_quickstart_writes_utf8_config(tmp_path: Path) -> None:
     config_path = tmp_path / "config.toml"
     hw = MagicMock()

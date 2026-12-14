@@ -299,7 +299,6 @@ class TelemetryStore:
             self._telemetry_batch.append(row)
             self._maybe_flush_unlocked()
 
-
     def flush(self) -> None:
         """Write all pending records to the database."""
         with self._lock:
@@ -338,7 +337,6 @@ class TelemetryStore:
                 "SELECT * FROM telemetry ORDER BY timestamp DESC LIMIT ?",
                 (limit,),
             )
-
 
     def subscribe_to_bus(self, bus: EventBus) -> None:
         """Subscribe to ``TELEMETRY_RECORD`` events on *bus*."""

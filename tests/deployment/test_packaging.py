@@ -73,8 +73,6 @@ def test_desktop_app_syncs_the_native_group() -> None:
     )
 
 
-
-
 def test_quickstart_installs_web_search_dependencies() -> None:
     quickstart = QUICKSTART_SH.read_text()
     assert "--extra tools-search" in quickstart

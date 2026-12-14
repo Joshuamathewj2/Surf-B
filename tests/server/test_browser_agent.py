@@ -1,4 +1,4 @@
-"""Safety gates of Surf's browser copilot (Playwright MCP), tested with a fake server."""
+"""Safety gates of the Surf browser copilot (Playwright MCP), with a fake server."""
 
 from __future__ import annotations
 

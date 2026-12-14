@@ -45,6 +45,3 @@ class TestHintFunctions:
         msg = hint_no_engine("vllm")
         assert "config set" in msg
         assert "engine.vllm.host" in msg
-
-
-

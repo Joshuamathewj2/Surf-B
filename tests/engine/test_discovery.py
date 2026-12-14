@@ -343,7 +343,6 @@ class TestGetEngine:
         assert result[0] == "primary"
 
 
-
 def test_local_fallback_prefers_ollama_over_hosted_nim(monkeypatch):
     from surf.engine.nim import NIMEngine
 
