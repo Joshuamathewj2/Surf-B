@@ -8,11 +8,11 @@ from typing import Iterator, Optional
 
 import pytest
 
-from ultron.connectors._stubs import BaseConnector, Document, SyncStatus
-from ultron.connectors.pipeline import IngestionPipeline
-from ultron.connectors.scheduler import SyncScheduler
-from ultron.connectors.store import KnowledgeStore
-from ultron.connectors.sync_engine import SyncEngine
+from surf.connectors._stubs import BaseConnector, Document, SyncStatus
+from surf.connectors.pipeline import IngestionPipeline
+from surf.connectors.scheduler import SyncScheduler
+from surf.connectors.store import KnowledgeStore
+from surf.connectors.sync_engine import SyncEngine
 
 # ---------------------------------------------------------------------------
 # Fixtures and helpers

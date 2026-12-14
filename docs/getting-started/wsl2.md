@@ -1,6 +1,9 @@
 # WSL2 Install
 
-Ultron on Windows installs two ways: **WSL2** (this page — the
+!!! warning "Installers removed in Surf"
+    Surf ships no one-line installer (`install.sh` / `install.ps1` were removed). Install from source with the steps in the project [README](https://github.com/Joshuamathewj2/Surf#setup-windows).
+
+Surf on Windows installs two ways: **WSL2** (this page — the
 recommended path; identical to native Linux) or **[native Windows
 (advanced)](windows-native.md)** (Phase-1; PowerShell installer, no
 WSL2 / no Docker). Pick WSL2 for the smoothest experience.
@@ -15,19 +18,19 @@ wsl --install
 
 Then open the Ubuntu (or Debian) shell that gets installed.
 
-## Install Ultron
+## Install Surf
 
 ```bash
-curl -fsSL https://codeWithNitish01.github.io/OpenUltron/install.sh | bash
+curl -fsSL https://Joshuamathewj2.github.io/Surf/install.sh | bash
 ```
 
-About 3 minutes. Type `ultron` to start.
+About 3 minutes. Type `surf` to start.
 
 ## WSL-specific notes
 
 - The installer detects WSL via `/proc/sys/kernel/osrelease` and uses `nohup ollama serve &` instead of systemd to start the Ollama daemon (WSL2 doesn't ship systemd by default).
-- The first time you run `ultron`, the WSL kernel may show a "process running in background" notification — that's the bg-orchestrator detaching. It's expected.
-- Models are stored in WSL's filesystem (`~/.openjarvis/`), not your Windows drive. To free up space later: `ultron-uninstall` removes everything.
+- The first time you run `surf`, the WSL kernel may show a "process running in background" notification — that's the bg-orchestrator detaching. It's expected.
+- Models are stored in WSL's filesystem (`~/.openjarvis/`), not your Windows drive. To free up space later: `surf-uninstall` removes everything.
 
 ## See also
 

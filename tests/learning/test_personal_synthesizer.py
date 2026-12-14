@@ -8,16 +8,16 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ultron.core.types import Trace
-from ultron.evals.core.types import EvalRecord
-from ultron.learning.optimize.personal.dataset import PersonalBenchmarkDataset
-from ultron.learning.optimize.personal.scorer import PersonalBenchmarkScorer
-from ultron.learning.optimize.personal.synthesizer import (
+from surf.core.types import Trace
+from surf.evals.core.types import EvalRecord
+from surf.learning.optimize.personal.dataset import PersonalBenchmarkDataset
+from surf.learning.optimize.personal.scorer import PersonalBenchmarkScorer
+from surf.learning.optimize.personal.synthesizer import (
     PersonalBenchmark,
     PersonalBenchmarkSample,
     PersonalBenchmarkSynthesizer,
 )
-from ultron.traces.store import TraceStore
+from surf.traces.store import TraceStore
 
 # ---------------------------------------------------------------------------
 # Helpers

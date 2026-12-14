@@ -1,6 +1,6 @@
 """Live smoke test — full pipeline with real markdown files.
 
-NOT mocked. Uses the actual Ultron docs/ directory as an Obsidian-like vault.
+NOT mocked. Uses the actual Surf docs/ directory as an Obsidian-like vault.
 Exercises: ObsidianConnector → SyncEngine → KnowledgeStore → knowledge_search tool.
 """
 
@@ -11,13 +11,13 @@ from pathlib import Path
 
 import pytest
 
-from ultron.connectors.obsidian import ObsidianConnector
-from ultron.connectors.pipeline import IngestionPipeline
-from ultron.connectors.store import KnowledgeStore
-from ultron.connectors.sync_engine import SyncEngine
-from ultron.tools.knowledge_search import KnowledgeSearchTool
+from surf.connectors.obsidian import ObsidianConnector
+from surf.connectors.pipeline import IngestionPipeline
+from surf.connectors.store import KnowledgeStore
+from surf.connectors.sync_engine import SyncEngine
+from surf.tools.knowledge_search import KnowledgeSearchTool
 
-# Use the real Ultron docs directory
+# Use the real Surf docs directory
 DOCS_DIR = Path(__file__).resolve().parents[2] / "docs"
 
 

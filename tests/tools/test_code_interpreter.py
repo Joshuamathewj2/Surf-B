@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from ultron.core.registry import ToolRegistry
-from ultron.tools.code_interpreter import CodeInterpreterTool
+from surf.core.registry import ToolRegistry
+from surf.tools.code_interpreter import CodeInterpreterTool
 
 
 class TestCodeInterpreterTool:

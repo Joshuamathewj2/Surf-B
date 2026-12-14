@@ -5,10 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import MagicMock
 
-import ultron.agents.hybrid.toolorchestra as toolorchestra_module
-from ultron.agents.hybrid.toolorchestra import ToolOrchestraAgent
-from ultron.core.events import EventBus, EventType
-from ultron.security.capabilities import CapabilityPolicy
+import surf.agents.hybrid.toolorchestra as toolorchestra_module
+from surf.agents.hybrid.toolorchestra import ToolOrchestraAgent
+from surf.core.events import EventBus, EventType
+from surf.security.capabilities import CapabilityPolicy
 
 
 class _Limiter:

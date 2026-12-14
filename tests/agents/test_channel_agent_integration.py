@@ -19,14 +19,14 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from unittest.mock import MagicMock
 
-from ultron.agents.channel_agent import ChannelAgent
-from ultron.agents.deep_research import DeepResearchAgent
-from ultron.channels._stubs import BaseChannel, ChannelMessage, ChannelStatus
-from ultron.connectors._stubs import Document
-from ultron.connectors.pipeline import IngestionPipeline
-from ultron.connectors.retriever import TwoStageRetriever
-from ultron.connectors.store import KnowledgeStore
-from ultron.tools.knowledge_search import KnowledgeSearchTool
+from surf.agents.channel_agent import ChannelAgent
+from surf.agents.deep_research import DeepResearchAgent
+from surf.channels._stubs import BaseChannel, ChannelMessage, ChannelStatus
+from surf.connectors._stubs import Document
+from surf.connectors.pipeline import IngestionPipeline
+from surf.connectors.retriever import TwoStageRetriever
+from surf.connectors.store import KnowledgeStore
+from surf.tools.knowledge_search import KnowledgeSearchTool
 
 # ---------------------------------------------------------------------------
 # FakeChannel helper

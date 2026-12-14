@@ -1,6 +1,6 @@
 """Tests for the browser_assistant dataset."""
 
-from ultron.evals.datasets.browser_assistant import (
+from surf.evals.datasets.browser_assistant import (
     BrowserAssistantDataset,
 )
 

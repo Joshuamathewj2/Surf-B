@@ -17,12 +17,12 @@ def test_delayed_sync_finishes_before_database_paths_are_restored(
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
+    from surf.connectors import embeddings, sync_engine
+    from surf.connectors.pipeline import IngestionPipeline
+    from surf.connectors.store import KnowledgeStore
+    from surf.core import config
+    from surf.server import connectors_router
     from tests.server.conftest import _finish_connector_syncs, _isolate_connector_dbs
-    from ultron.connectors import embeddings, sync_engine
-    from ultron.connectors.pipeline import IngestionPipeline
-    from ultron.connectors.store import KnowledgeStore
-    from ultron.core import config
-    from ultron.server import connectors_router
 
     baseline = tmp_path / "restored-home"
     isolated = tmp_path / "isolated-home"

@@ -1,43 +1,43 @@
 ---
 title: Quick Start
-description: Get up and running with Ultron in minutes
+description: Get up and running with Surf in minutes
 search:
   boost: 3
 ---
 
 # Quick Start
 
-!!! tip "Running `ultron` commands"
-    Every `ultron ...` example below assumes you have either activated the project venv
+!!! tip "Running `surf` commands"
+    Every `surf ...` example below assumes you have either activated the project venv
     (`source .venv/bin/activate`) or are prefixing each command with `uv run`. A bare
-    `ultron init --preset ...` from a fresh clone will fail with `command not found`.
+    `surf init --preset ...` from a fresh clone will fail with `command not found`.
 
 ## What You Can Build
 
-Ultron is a modular AI assistant framework. Here's what developers build with it:
+Surf is a modular AI assistant framework. Here's what developers build with it:
 
 === "Chat with Any Model"
 
     ```bash
-    ultron ask "Explain quantum entanglement" -m qwen3.5:4b   # use qwen3.5:9b or larger on GPU
+    surf ask "Explain quantum entanglement" -m qwen3.5:4b   # use qwen3.5:9b or larger on GPU
     ```
 
 === "Agent + Tools"
 
     ```bash
-    ultron ask --agent orchestrator --tools calculator,web_search "What is the GDP of France in USD?"
+    surf ask --agent orchestrator --tools calculator,web_search "What is the GDP of France in USD?"
     ```
 
 === "Index Docs & Ask"
 
     ```bash
-    ultron memory index ./docs/
-    ultron ask "How do I configure the engine?"
+    surf memory index ./docs/
+    surf ask "How do I configure the engine?"
     ```
 
     !!! warning "Requires the Rust extension"
-        `ultron memory index` and `ultron memory search` import `openjarvis_rust`. If you
-        skipped the `uv run maturin develop -m rust/crates/ultron-python/Cargo.toml`
+        `surf memory index` and `surf memory search` import `openjarvis_rust`. If you
+        skipped the `uv run maturin develop -m rust/crates/surf-python/Cargo.toml`
         step in [Installation](installation.md), these commands fail with
         `ModuleNotFoundError: No module named 'openjarvis_rust'`. Build the extension
         once and any preset (including `deep-research`) will work.
@@ -45,51 +45,51 @@ Ultron is a modular AI assistant framework. Here's what developers build with it
 === "5-Line Python SDK"
 
     ```python
-    from ultron import Ultron
-    with Ultron() as j:
+    from surf import Surf
+    with Surf() as j:
         print(j.ask("Hello!"))
     ```
 
 === "API Server"
 
     ```bash
-    ultron serve --port 8000
+    surf serve --port 8000
     # Now use any OpenAI-compatible client
     ```
 
 === "Morning Digest"
 
     ```bash
-    cp configs/ultron/examples/morning-digest-mac.toml ~/.openjarvis/config.toml
-    ultron connect gdrive       # one OAuth flow for Gmail, Calendar, Tasks
-    CARTESIA_API_KEY="..." ultron digest --fresh
+    cp configs/surf/examples/morning-digest-mac.toml ~/.openjarvis/config.toml
+    surf connect gdrive       # one OAuth flow for Gmail, Calendar, Tasks
+    CARTESIA_API_KEY="..." surf digest --fresh
     # Plays a spoken daily briefing with your email, calendar, health, and news
     ```
 
 === "Deep Research"
 
     ```bash
-    ultron init --preset deep-research --force
-    ultron memory index ~/Documents/papers/
-    ultron ask "Summarize all documents about transformer architectures"
+    surf init --preset deep-research --force
+    surf memory index ~/Documents/papers/
+    surf ask "Summarize all documents about transformer architectures"
     # Multi-hop search across your indexed docs with citations
     ```
 
 === "Code Assistant"
 
     ```bash
-    ultron init --preset code-assistant --force
-    ultron ask "Write a Python script that parses CSV files"
+    surf init --preset code-assistant --force
+    surf ask "Write a Python script that parses CSV files"
     # Orchestrator agent with code execution, file I/O, and shell access
     ```
 
 === "Scheduled Monitor"
 
     ```bash
-    ultron init --preset scheduled-monitor --force
-    ultron memory index ~/Documents/
-    ultron scheduler start
-    ultron scheduler create \
+    surf init --preset scheduled-monitor --force
+    surf memory index ~/Documents/
+    surf scheduler start
+    surf scheduler create \
       --prompt "Check for new emails about Project X" \
       --schedule "0 9 * * 1-5" --agent operative
     # Persistent agent that runs on a cron schedule
@@ -103,32 +103,32 @@ Copy one of these to `~/.openjarvis/config.toml` to get a pre-configured setup:
 
 | Config | For | What it does |
 |--------|-----|-------------|
-| [`chat-simple.toml`](https://github.com/codeWithNitish01/OpenUltron/blob/main/configs/ultron/examples/chat-simple.toml) | Any machine | Lightweight chat, no tools -- simplest setup |
-| [`code-assistant.toml`](https://github.com/codeWithNitish01/OpenUltron/blob/main/configs/ultron/examples/code-assistant.toml) | Any machine | Orchestrator agent with code execution, file I/O, shell |
-| [`deep-research.toml`](https://github.com/codeWithNitish01/OpenUltron/blob/main/configs/ultron/examples/deep-research.toml) | Any machine | Multi-hop research across indexed documents with citations |
-| [`scheduled-monitor.toml`](https://github.com/codeWithNitish01/OpenUltron/blob/main/configs/ultron/examples/scheduled-monitor.toml) | Any machine | Persistent operative agent on a cron schedule |
-| [`morning-digest-mac.toml`](https://github.com/codeWithNitish01/OpenUltron/blob/main/configs/ultron/examples/morning-digest-mac.toml) | Mac (Apple Silicon) | Daily spoken briefing from email, calendar, health, news |
-| [`morning-digest-linux.toml`](https://github.com/codeWithNitish01/OpenUltron/blob/main/configs/ultron/examples/morning-digest-linux.toml) | Linux / GPU server | Same, with vLLM support |
-| [`morning-digest-minimal.toml`](https://github.com/codeWithNitish01/OpenUltron/blob/main/configs/ultron/examples/morning-digest-minimal.toml) | Any machine | Just Gmail + Calendar |
+| [`chat-simple.toml`](https://github.com/Joshuamathewj2/Surf/blob/main/configs/surf/examples/chat-simple.toml) | Any machine | Lightweight chat, no tools -- simplest setup |
+| [`code-assistant.toml`](https://github.com/Joshuamathewj2/Surf/blob/main/configs/surf/examples/code-assistant.toml) | Any machine | Orchestrator agent with code execution, file I/O, shell |
+| [`deep-research.toml`](https://github.com/Joshuamathewj2/Surf/blob/main/configs/surf/examples/deep-research.toml) | Any machine | Multi-hop research across indexed documents with citations |
+| [`scheduled-monitor.toml`](https://github.com/Joshuamathewj2/Surf/blob/main/configs/surf/examples/scheduled-monitor.toml) | Any machine | Persistent operative agent on a cron schedule |
+| [`morning-digest-mac.toml`](https://github.com/Joshuamathewj2/Surf/blob/main/configs/surf/examples/morning-digest-mac.toml) | Mac (Apple Silicon) | Daily spoken briefing from email, calendar, health, news |
+| [`morning-digest-linux.toml`](https://github.com/Joshuamathewj2/Surf/blob/main/configs/surf/examples/morning-digest-linux.toml) | Linux / GPU server | Same, with vLLM support |
+| [`morning-digest-minimal.toml`](https://github.com/Joshuamathewj2/Surf/blob/main/configs/surf/examples/morning-digest-minimal.toml) | Any machine | Just Gmail + Calendar |
 
 Or generate a config with digest included:
 
 ```bash
-ultron init --digest
+surf init --digest
 ```
 
-This guide walks through the core workflows of Ultron: the browser app, CLI, Python SDK, agents with tools, memory, benchmarks, and the API server.
+This guide walks through the core workflows of Surf: the browser app, CLI, Python SDK, agents with tools, memory, benchmarks, and the API server.
 
 !!! info "Prerequisites"
-    Make sure you have [installed Ultron](installation.md) and have at least one inference backend running (e.g., `ollama serve`).
+    Make sure you have [installed Surf](installation.md) and have at least one inference backend running (e.g., `ollama serve`).
 
 ## Browser App
 
-The quickest way to experience Ultron is the full chat UI running in your browser:
+The quickest way to experience Surf is the full chat UI running in your browser:
 
 ```bash
-git clone https://github.com/codeWithNitish01/OpenUltron.git
-cd Ultron
+git clone https://github.com/Joshuamathewj2/Surf.git
+cd Surf
 ./scripts/quickstart.sh
 ```
 
@@ -174,7 +174,7 @@ search backend it is configured with. Keys:
 [firecrawl.dev](https://www.firecrawl.dev/app/api-keys?utm_source=openjarvis&utm_medium=integration).
 
 The script does not automatically source `.env` files. Run `source .env`
-first if that is where you keep the key. Stop any existing Ultron server
+first if that is where you keep the key. Stop any existing Surf server
 before restarting so it inherits the updated environment.
 
 To stop all services, press ++ctrl+c++ in the terminal.
@@ -187,7 +187,7 @@ To stop all services, press ++ctrl+c++ in the terminal.
 Start by detecting your hardware and generating a configuration file:
 
 ```bash
-ultron init
+surf init
 ```
 
 This runs hardware auto-detection (GPU vendor, VRAM, CPU, RAM) and writes a config file to `~/.openjarvis/config.toml` with sensible defaults for your system. It also selects the recommended inference engine.
@@ -205,7 +205,7 @@ Config written successfully.
 To overwrite an existing config:
 
 ```bash
-ultron init --force
+surf init --force
 ```
 
 See [Configuration](configuration.md) for the full config reference.
@@ -214,37 +214,37 @@ See [Configuration](configuration.md) for the full config reference.
 
 ### Via CLI
 
-The simplest way to interact with Ultron is the `ask` command:
+The simplest way to interact with Surf is the `ask` command:
 
 ```bash
-ultron ask "What is the capital of France?"
+surf ask "What is the capital of France?"
 ```
 
-Ultron will auto-detect a running engine, select a model using the configured router policy, and return the response.
+Surf will auto-detect a running engine, select a model using the configured router policy, and return the response.
 
 #### CLI Options
 
 | Option | Description | Example |
 |--------|-------------|---------|
-| `-m`, `--model` | Override model selection | `ultron ask -m qwen3:8b "Hello"` |
-| `-e`, `--engine` | Force a specific engine | `ultron ask -e ollama "Hello"` |
-| `-t`, `--temperature` | Sampling temperature (default: 0.7) | `ultron ask -t 0.2 "Hello"` |
-| `--max-tokens` | Max tokens to generate (default: 1024) | `ultron ask --max-tokens 2048 "Hello"` |
-| `--json` | Output raw JSON result | `ultron ask --json "Hello"` |
-| `--no-stream` | Disable streaming | `ultron ask --no-stream "Hello"` |
-| `--no-context` | Disable memory context injection | `ultron ask --no-context "Hello"` |
-| `-a`, `--agent` | Use an agent | `ultron ask -a orchestrator "Hello"` |
-| `--tools` | Comma-separated tools | `ultron ask --tools calculator,think "2+2"` |
-| `--router` | Router policy for model selection | `ultron ask --router heuristic "Hello"` |
+| `-m`, `--model` | Override model selection | `surf ask -m qwen3:8b "Hello"` |
+| `-e`, `--engine` | Force a specific engine | `surf ask -e ollama "Hello"` |
+| `-t`, `--temperature` | Sampling temperature (default: 0.7) | `surf ask -t 0.2 "Hello"` |
+| `--max-tokens` | Max tokens to generate (default: 1024) | `surf ask --max-tokens 2048 "Hello"` |
+| `--json` | Output raw JSON result | `surf ask --json "Hello"` |
+| `--no-stream` | Disable streaming | `surf ask --no-stream "Hello"` |
+| `--no-context` | Disable memory context injection | `surf ask --no-context "Hello"` |
+| `-a`, `--agent` | Use an agent | `surf ask -a orchestrator "Hello"` |
+| `--tools` | Comma-separated tools | `surf ask --tools calculator,think "2+2"` |
+| `--router` | Router policy for model selection | `surf ask --router heuristic "Hello"` |
 
 ### Via Python SDK
 
-The `Ultron` class provides a high-level Python interface:
+The `Surf` class provides a high-level Python interface:
 
 ```python
-from ultron import Ultron
+from surf import Surf
 
-j = Ultron()
+j = Surf()
 response = j.ask("What is the capital of France?")
 print(response)
 j.close()
@@ -264,20 +264,20 @@ print(result["usage"])    # Token usage statistics
 
 ```python
 # Use default config (auto-detected hardware, ~/.openjarvis/config.toml)
-j = Ultron()
+j = Surf()
 
 # Override the model
-j = Ultron(model="qwen3:8b")
+j = Surf(model="qwen3:8b")
 
 # Override the engine
-j = Ultron(engine_key="ollama")
+j = Surf(engine_key="ollama")
 
 # Use a custom config file
-j = Ultron(config_path="/path/to/config.toml")
+j = Surf(config_path="/path/to/config.toml")
 ```
 
 !!! warning "Always call `close()`"
-    The `Ultron` instance holds references to telemetry stores and memory backends. Call `j.close()` when you are done to release resources.
+    The `Surf` instance holds references to telemetry stores and memory backends. Call `j.close()` when you are done to release resources.
 
 ## Using Agents with Tools
 
@@ -306,15 +306,15 @@ Agents add multi-turn reasoning and tool-calling capabilities. The `orchestrator
 ### CLI Example
 
 ```bash
-ultron ask --agent orchestrator --tools calculator,think "What is 137 * 42?"
+surf ask --agent orchestrator --tools calculator,think "What is 137 * 42?"
 ```
 
 ### SDK Example
 
 ```python
-from ultron import Ultron
+from surf import Surf
 
-j = Ultron()
+j = Surf()
 result = j.ask_full(
     "What is the square root of 144?",
     agent="orchestrator",
@@ -332,24 +332,24 @@ The memory system lets you index documents and inject relevant context into quer
 
 ### Index Documents
 
-Index a file or directory. Ultron chunks the content and stores it in the configured memory backend (SQLite/FTS5 by default).
+Index a file or directory. Surf chunks the content and stores it in the configured memory backend (SQLite/FTS5 by default).
 
 === "CLI"
 
     ```bash
     # Index a directory
-    ultron memory index ./docs/
+    surf memory index ./docs/
 
     # Index a single file with custom chunk size
-    ultron memory index ./paper.txt --chunk-size 256 --chunk-overlap 32
+    surf memory index ./paper.txt --chunk-size 256 --chunk-overlap 32
     ```
 
 === "Python SDK"
 
     ```python
-    from ultron import Ultron
+    from surf import Surf
 
-    j = Ultron()
+    j = Surf()
     result = j.memory.index("./docs/", chunk_size=512, chunk_overlap=64)
     print(f"Indexed {result['chunks']} chunks")
     j.close()
@@ -362,8 +362,8 @@ Query the memory store to find relevant chunks:
 === "CLI"
 
     ```bash
-    ultron memory search "configuration options"
-    ultron memory search -k 10 "how to deploy"
+    surf memory search "configuration options"
+    surf memory search -k 10 "how to deploy"
     ```
 
 === "Python SDK"
@@ -379,7 +379,7 @@ Query the memory store to find relevant chunks:
 === "CLI"
 
     ```bash
-    ultron memory stats
+    surf memory stats
     ```
 
 === "Python SDK"
@@ -391,14 +391,14 @@ Query the memory store to find relevant chunks:
 
 ### Automatic Context Injection
 
-When you have indexed documents, Ultron automatically injects relevant context into your queries. The memory system searches for chunks matching your query and prepends them as system context before sending to the model.
+When you have indexed documents, Surf automatically injects relevant context into your queries. The memory system searches for chunks matching your query and prepends them as system context before sending to the model.
 
 To disable this behavior:
 
 === "CLI"
 
     ```bash
-    ultron ask --no-context "Hello"
+    surf ask --no-context "Hello"
     ```
 
 === "Python SDK"
@@ -416,7 +416,7 @@ Context injection is controlled by `agent.context_from_memory` in `config.toml`.
 See all models available on running engines:
 
 ```bash
-ultron model list
+surf model list
 ```
 
 This produces a table showing each model, its engine, parameter count, context length, and VRAM requirements.
@@ -424,21 +424,21 @@ This produces a table showing each model, its engine, parameter count, context l
 ### Get Model Details
 
 ```bash
-ultron model info qwen3:8b
+surf model info qwen3:8b
 ```
 
 ### Pull a Model (Ollama)
 
 ```bash
-ultron model pull qwen3:8b
+surf model pull qwen3:8b
 ```
 
 ### SDK Model Listing
 
 ```python
-from ultron import Ultron
+from surf import Surf
 
-j = Ultron()
+j = Surf()
 models = j.list_models()
 engines = j.list_engines()
 print(f"Models: {models}")
@@ -453,24 +453,24 @@ The benchmarking framework measures inference latency and throughput against you
 === "All benchmarks"
 
     ```bash
-    ultron bench run
+    surf bench run
     ```
 
 === "Specific benchmark"
 
     ```bash
-    ultron bench run -b latency
-    ultron bench run -b throughput
+    surf bench run -b latency
+    surf bench run -b throughput
     ```
 
 === "Custom options"
 
     ```bash
     # 20 samples, JSON output
-    ultron bench run -n 20 --json
+    surf bench run -n 20 --json
 
     # Specific model and engine, write to file
-    ultron bench run -m qwen3:8b -e ollama -o results.jsonl
+    surf bench run -m qwen3:8b -e ollama -o results.jsonl
     ```
 
 Example output:
@@ -493,7 +493,7 @@ throughput (10 samples, 0 errors)
 
 ## Starting the API Server
 
-Ultron provides an OpenAI-compatible API server for integration with existing tools and frontends.
+Surf provides an OpenAI-compatible API server for integration with existing tools and frontends.
 
 !!! note "Requires the `server` extra"
     ```bash
@@ -503,13 +503,13 @@ Ultron provides an OpenAI-compatible API server for integration with existing to
 ### Start the Server
 
 ```bash
-ultron serve --port 8000
+surf serve --port 8000
 ```
 
 With custom options:
 
 ```bash
-ultron serve --host 0.0.0.0 --port 8000 --engine ollama --model qwen3:8b --agent orchestrator
+surf serve --host 0.0.0.0 --port 8000 --engine ollama --model qwen3:8b --agent orchestrator
 ```
 
 ### API Endpoints
@@ -548,23 +548,23 @@ curl http://localhost:8000/v1/chat/completions \
 
 ## Telemetry
 
-Ultron records telemetry for every inference call (timing, tokens, cost). View aggregated statistics:
+Surf records telemetry for every inference call (timing, tokens, cost). View aggregated statistics:
 
 ```bash
-ultron telemetry stats
+surf telemetry stats
 ```
 
 Export telemetry data:
 
 ```bash
-ultron telemetry export --format json
-ultron telemetry export --format csv -o telemetry.csv
+surf telemetry export --format json
+surf telemetry export --format csv -o telemetry.csv
 ```
 
 Clear all telemetry records:
 
 ```bash
-ultron telemetry clear --yes
+surf telemetry clear --yes
 ```
 
 ## Complete Working Example
@@ -572,10 +572,10 @@ ultron telemetry clear --yes
 Here is a complete end-to-end session combining multiple features:
 
 ```python
-from ultron import Ultron
+from surf import Surf
 
 # Initialize with defaults (auto-detect hardware and engine)
-j = Ultron()
+j = Surf()
 
 # 1. Index some documentation
 index_result = j.memory.index("./docs/", chunk_size=512)

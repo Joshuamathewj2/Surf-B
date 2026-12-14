@@ -8,8 +8,8 @@ from typing import Any, Dict, List
 
 import pytest
 
-from ultron.evals.core.agentic_runner import AgenticRunner, _extract_patch
-from ultron.evals.core.environment import TaskEnvironmentError
+from surf.evals.core.agentic_runner import AgenticRunner, _extract_patch
+from surf.evals.core.environment import TaskEnvironmentError
 
 # ---------------------------------------------------------------------------
 # Mock objects

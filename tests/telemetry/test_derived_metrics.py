@@ -8,11 +8,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ultron.core.events import EventBus, EventType
-from ultron.core.types import Message, Role, TelemetryRecord
-from ultron.telemetry.aggregator import TelemetryAggregator
-from ultron.telemetry.instrumented_engine import InstrumentedEngine
-from ultron.telemetry.store import TelemetryStore
+from surf.core.events import EventBus, EventType
+from surf.core.types import Message, Role, TelemetryRecord
+from surf.telemetry.aggregator import TelemetryAggregator
+from surf.telemetry.instrumented_engine import InstrumentedEngine
+from surf.telemetry.store import TelemetryStore
 
 # ---------------------------------------------------------------------------
 # Helpers

@@ -1,4 +1,4 @@
-"""End-to-end tests for ``ultron ask``."""
+"""End-to-end tests for ``surf ask``."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ from unittest import mock
 
 from click.testing import CliRunner
 
-from ultron.cli import cli
-from ultron.core.config import UltronConfig
+from surf.cli import cli
+from surf.core.config import SurfConfig
 
 # Import the actual module (not the Click command attribute)
-_ask_mod = importlib.import_module("ultron.cli.ask")
+_ask_mod = importlib.import_module("surf.cli.ask")
 
 
 def _mock_engine_response():
@@ -34,15 +34,15 @@ def _mock_engine_response():
 def _patch_ask(monkeypatch, tmp_path, *, engine_result=None, no_engine=False):
     """Set up common mocks for ask tests."""
     # Re-register SimpleAgent after the autouse `_clean_registries` conftest
-    # fixture clears it. ``UltronConfig().agent.default_agent`` defaults to
-    # ``"simple"``, so ``ultron ask "..."`` (no --agent) routes through it.
-    from ultron.agents.simple import SimpleAgent
-    from ultron.core.registry import AgentRegistry
+    # fixture clears it. ``SurfConfig().agent.default_agent`` defaults to
+    # ``"simple"``, so ``surf ask "..."`` (no --agent) routes through it.
+    from surf.agents.simple import SimpleAgent
+    from surf.core.registry import AgentRegistry
 
     if not AgentRegistry.contains("simple"):
         AgentRegistry.register_value("simple", SimpleAgent)
 
-    cfg = UltronConfig()
+    cfg = SurfConfig()
     cfg.telemetry.db_path = str(tmp_path / "telemetry.db")
     cfg.traces.enabled = False
 
@@ -97,9 +97,7 @@ class TestAskCommand:
         # A startup warning (e.g. missing openjarvis_rust) goes to stderr and
         # must not end up in the JSON on stdout (#1115).
         def _load_config_with_warning():
-            logging.getLogger("ultron.security").warning(
-                "Failed to set up rate limiter"
-            )
+            logging.getLogger("surf.security").warning("Failed to set up rate limiter")
             return cfg
 
         monkeypatch.setattr(_ask_mod, "load_config", _load_config_with_warning)

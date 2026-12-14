@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-from ultron.cli.hints import (
+from surf.cli.hints import (
     hint_no_config,
     hint_no_engine,
     hint_no_model,
-    mining_not_running_hint,
 )
 
 
@@ -47,13 +46,5 @@ class TestHintFunctions:
         assert "config set" in msg
         assert "engine.vllm.host" in msg
 
-    def test_mining_not_running_hint_when_configured_no_sidecar(self):
-        msg = mining_not_running_hint(object(), sidecar_present=False)
-        assert msg is not None
-        assert "ultron mine start" in msg
 
-    def test_mining_not_running_hint_silent_when_running(self):
-        assert mining_not_running_hint(object(), sidecar_present=True) is None
 
-    def test_mining_not_running_hint_silent_when_unconfigured(self):
-        assert mining_not_running_hint(None, sidecar_present=False) is None

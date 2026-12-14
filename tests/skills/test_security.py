@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from ultron.skills.security import (
+from surf.skills.security import (
     TrustTier,
     classify_trust_tier,
     has_dangerous_capabilities,
     validate_capabilities,
 )
-from ultron.skills.types import SkillManifest
+from surf.skills.types import SkillManifest
 
 
 class TestTrustTiers:

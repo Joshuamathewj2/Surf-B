@@ -4,17 +4,17 @@ from __future__ import annotations
 
 import pytest
 
-from ultron.core.events import EventBus, EventType
-from ultron.core.types import ToolResult
-from ultron.mcp.protocol import (
+from surf.core.events import EventBus, EventType
+from surf.core.types import ToolResult
+from surf.mcp.protocol import (
     INVALID_PARAMS,
     METHOD_NOT_FOUND,
     MCPRequest,
 )
-from ultron.mcp.server import MCPServer
-from ultron.tools._stubs import BaseTool, ToolSpec
-from ultron.tools.calculator import CalculatorTool
-from ultron.tools.think import ThinkTool
+from surf.mcp.server import MCPServer
+from surf.tools._stubs import BaseTool, ToolSpec
+from surf.tools.calculator import CalculatorTool
+from surf.tools.think import ThinkTool
 
 
 class _ProbeTool(BaseTool):

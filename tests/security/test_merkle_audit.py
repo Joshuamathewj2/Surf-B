@@ -5,8 +5,8 @@ from __future__ import annotations
 import threading
 import time
 
-from ultron.security.audit import AuditLogger
-from ultron.security.types import (
+from surf.security.audit import AuditLogger
+from surf.security.types import (
     ScanFinding,
     SecurityEvent,
     SecurityEventType,

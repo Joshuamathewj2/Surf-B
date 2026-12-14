@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / ".regress-baseline.txt"  # local only (.git/info/exclude)
-REPO = "codeWithNitish01/OpenUltron"
+REPO = "Joshuamathewj2/Surf"
 API, HUD = "http://127.0.0.1:8001", "http://localhost:5174"
 PY = str(ROOT / ".venv" / "Scripts" / "python.exe")
 problems: list[str] = []
@@ -69,14 +69,14 @@ def http(
 
 def ask(q: str) -> str:
     code, text = http(
-        "/v1/ultron/reply",
+        "/v1/surf/reply",
         {"conversation_id": "regress", "messages": [{"role": "user", "content": q}]},
     )
     return json.loads(text).get("text", "") if code == 200 else f"HTTP {code}"
 
 
 def ci() -> None:
-    print("CI (OpenUltron main)")
+    print("CI (Surf main)")
     r = run(
         [
             "gh",
@@ -146,41 +146,41 @@ def sanity() -> None:
         ]
     )
     check("no Jarvis traces", not r.stdout.strip(), r.stdout.strip()[:200])
-    r = run([PY, "-c", "import ultron.server.app, ultron.ultron_desktop"])
+    r = run([PY, "-c", "import surf.server.app, surf.surf_desktop"])
     check("imports", r.returncode == 0, r.stderr.strip()[-200:])
 
 
 def live() -> None:
-    print("Live (running Ultron)")
+    print("Live (running Surf)")
     code, _ = http("/health")
     check("API health :8001", code == 200)
     if code != 200:
         return
     try:
-        with urllib.request.urlopen(HUD + "/ultron", timeout=10) as r:
+        with urllib.request.urlopen(HUD + "/surf", timeout=10) as r:
             check("HUD :5174", r.status == 200)
     except OSError as e:
         check("HUD :5174", False, str(e))
     for route in ("apps", "actions", "events", "bugbounty"):
-        check(f"GET /v1/ultron/{route}", http(f"/v1/ultron/{route}")[0] == 200)
+        check(f"GET /v1/surf/{route}", http(f"/v1/surf/{route}")[0] == 200)
     # security guards (403 = blocked); 5173 is the trading bot's UI
     check(
         "blocks origin :5173",
-        http("/v1/ultron/reply", {"messages": []}, origin="http://localhost:5173")[0]
+        http("/v1/surf/reply", {"messages": []}, origin="http://localhost:5173")[0]
         == 403,
     )
     check(
         "blocks foreign origin",
-        http("/v1/ultron/reply", {"messages": []}, origin="https://evil.com")[0] == 403,
+        http("/v1/surf/reply", {"messages": []}, origin="https://evil.com")[0] == 403,
     )
-    check("blocks DNS rebinding", http("/v1/ultron/apps", host="evil.com")[0] == 403)
+    check("blocks DNS rebinding", http("/v1/surf/apps", host="evil.com")[0] == 403)
     t = ask("what time is it")
     check("instant answer", bool(re.search(r"\d{1,2}:\d{2}", t)), t[:60])
     t = ask(
         "Reply with just the word OK."
-    )  # ponytail: one cloud round trip proves OmniRoute + ultron-free combo
+    )  # ponytail: one cloud round trip proves OmniRoute + surf-free combo
     check("cloud brain (OmniRoute)", bool(t) and not t.startswith("HTTP"), t[:60])
-    code, wav = http("/v1/ultron/speak", {"text": "Ultron online."})
+    code, wav = http("/v1/surf/speak", {"text": "Surf online."})
     check("voice /speak", code == 200 and len(wav) > 1000)
 
 

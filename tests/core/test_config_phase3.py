@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from ultron.core.config import (
+from surf.core.config import (
     AgentConfig,
     HardwareInfo,
     ServerConfig,
-    UltronConfig,
+    SurfConfig,
     generate_default_toml,
 )
 
@@ -49,14 +49,14 @@ class TestServerConfig:
         assert cfg.port == 9000
 
 
-class TestUltronConfig:
+class TestSurfConfig:
     def test_has_server(self):
-        cfg = UltronConfig()
+        cfg = SurfConfig()
         assert hasattr(cfg, "server")
         assert isinstance(cfg.server, ServerConfig)
 
     def test_agent_config_expanded(self):
-        cfg = UltronConfig()
+        cfg = SurfConfig()
         assert hasattr(cfg.agent, "default_tools")  # backward-compat property
         assert hasattr(cfg.agent, "tools")
         assert hasattr(cfg.agent, "objective")

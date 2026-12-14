@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import shutil
 import tempfile
@@ -11,10 +10,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
-# Set BEFORE importing ultron.core.config: DEFAULT_CONFIG_DIR /
+# Set BEFORE importing surf.core.config: DEFAULT_CONFIG_DIR /
 # DEFAULT_CONFIG_PATH are resolved once at import time (the install-script
 # model, where OPENJARVIS_HOME is set before the process starts). Without
-# this, the very first import of ultron.core.config in the session --
+# this, the very first import of surf.core.config in the session --
 # this file imports it below, and it's transitively imported by nearly
 # everything -- permanently binds those constants (and the ~45 modules that
 # reference them) to the developer's real ~/.openjarvis for the rest of the
@@ -31,9 +30,9 @@ os.environ["OPENJARVIS_HOME"] = str(_TEST_HOME)
 # it before config.py and its import-time constants are initialized.
 os.environ.pop("OPENJARVIS_CONFIG", None)
 
-from ultron.core.config import GpuInfo, HardwareInfo, load_config  # noqa: E402
-from ultron.core.events import EventBus, reset_event_bus  # noqa: E402
-from ultron.core.registry import (  # noqa: E402
+from surf.core.config import GpuInfo, HardwareInfo, load_config  # noqa: E402
+from surf.core.events import EventBus, reset_event_bus  # noqa: E402
+from surf.core.registry import (  # noqa: E402
     AgentRegistry,
     BenchmarkRegistry,
     ChannelRegistry,
@@ -42,7 +41,6 @@ from ultron.core.registry import (  # noqa: E402
     EngineRegistry,
     FactStoreRegistry,
     MemoryRegistry,
-    MinerRegistry,
     ModelRegistry,
     RouterPolicyRegistry,
     SkillRegistry,
@@ -129,7 +127,6 @@ def _clean_registries() -> None:
     EngineRegistry.clear()
     MemoryRegistry.clear()
     FactStoreRegistry.clear()
-    MinerRegistry.clear()
     AgentRegistry.clear()
     ToolRegistry.clear()
     RouterPolicyRegistry.clear()
@@ -346,36 +343,3 @@ def mock_engine():
 def event_bus() -> EventBus:
     """Fresh EventBus with history recording enabled."""
     return EventBus(record_history=True)
-
-
-# ---------------------------------------------------------------------------
-# Mining sidecar fixtures (shared across tests/mining/ and tests/engine/)
-# ---------------------------------------------------------------------------
-
-
-@pytest.fixture
-def sample_sidecar_payload() -> dict:
-    """A valid vllm-pearl sidecar payload with all expected fields."""
-    return {
-        "provider": "vllm-pearl",
-        "vllm_endpoint": "http://127.0.0.1:8000/v1",
-        "model": "pearl-ai/Llama-3.3-70B-Instruct-pearl",
-        "gateway_url": "http://127.0.0.1:8337",
-        "gateway_metrics_url": "http://127.0.0.1:8339",
-        "container_id": "abc123def456",
-        "wallet_address": "prl1qexampleaddress",
-        "started_at": 1714867200,
-    }
-
-
-@pytest.fixture
-def sidecar_path(tmp_path: Path) -> Path:
-    """Path to a (not-yet-written) mining sidecar JSON file."""
-    return tmp_path / "mining.json"
-
-
-@pytest.fixture
-def written_sidecar(sidecar_path: Path, sample_sidecar_payload: dict) -> Path:
-    """A written mining sidecar JSON file; returns the path."""
-    sidecar_path.write_text(json.dumps(sample_sidecar_payload))
-    return sidecar_path

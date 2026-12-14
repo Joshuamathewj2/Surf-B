@@ -16,11 +16,10 @@ from unittest import mock
 
 import pytest
 
-from tests.engine.conftest import CLOUD_KEY_ENV_VARS
-from ultron.core.registry import EngineRegistry
-from ultron.core.types import Message, Role
-from ultron.engine._base import EngineConnectionError
-from ultron.engine.cloud import (
+from surf.core.registry import EngineRegistry
+from surf.core.types import Message, Role
+from surf.engine._base import EngineConnectionError
+from surf.engine.cloud import (
     _ATLASCLOUD_POPULAR,
     PRICING,
     CloudEngine,
@@ -31,8 +30,9 @@ from ultron.engine.cloud import (
     _is_openai_model,
     estimate_cost,
 )
-from ultron.intelligence.model_catalog import BUILTIN_MODELS
-from ultron.server import cloud_router
+from surf.intelligence.model_catalog import BUILTIN_MODELS
+from surf.server import cloud_router
+from tests.engine.conftest import CLOUD_KEY_ENV_VARS
 
 _ALL_CLOUD_KEYS = CLOUD_KEY_ENV_VARS
 

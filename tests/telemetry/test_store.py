@@ -6,9 +6,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ultron.core.events import EventBus, EventType
-from ultron.core.types import TelemetryRecord
-from ultron.telemetry.store import TelemetryStore
+from surf.core.events import EventBus, EventType
+from surf.core.types import TelemetryRecord
+from surf.telemetry.store import TelemetryStore
 
 
 class TestTelemetryStore:
@@ -207,24 +207,6 @@ class TestTelemetryStore:
         assert rows[0]["mining_session_id"] == "abc123"
         store.close()
 
-    def test_record_mining_stats_persists(self, tmp_path: Path) -> None:
-        from ultron.mining._stubs import MiningStats
-
-        store = TelemetryStore(tmp_path / "test.db")
-        store.record_mining_stats(
-            MiningStats(
-                provider_id="vllm-pearl",
-                shares_submitted=42,
-                shares_accepted=40,
-            )
-        )
-
-        snapshots = store.list_recent_mining_stats(limit=1)
-
-        assert snapshots[0]["provider_id"] == "vllm-pearl"
-        assert snapshots[0]["shares_submitted"] == 42
-        assert snapshots[0]["shares_accepted"] == 40
-        store.close()
 
 
 class TestTelemetryRecordFields:

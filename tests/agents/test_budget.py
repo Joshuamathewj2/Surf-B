@@ -1,7 +1,7 @@
-from ultron.agents._stubs import AgentResult
-from ultron.agents.executor import AgentExecutor
-from ultron.agents.manager import AgentManager
-from ultron.core.events import EventBus, EventType
+from surf.agents._stubs import AgentResult
+from surf.agents.executor import AgentExecutor
+from surf.agents.manager import AgentManager
+from surf.core.events import EventBus, EventType
 
 
 def test_budget_exceeded_sets_status(tmp_path):

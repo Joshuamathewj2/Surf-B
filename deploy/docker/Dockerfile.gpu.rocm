@@ -56,13 +56,13 @@ COPY src/ src/
 COPY rust/ rust/
 COPY scripts/install scripts/install
 COPY deploy/windows deploy/windows
-COPY configs/ultron/examples configs/ultron/examples
+COPY configs/surf/examples configs/surf/examples
 
-COPY --from=frontend /src/ultron/server/static src/ultron/server/static/
+COPY --from=frontend /src/surf/server/static src/surf/server/static/
 
 RUN uv pip install --python /opt/openjarvis/venv/bin/python --no-deps . && \
     maturin build --release \
-        --manifest-path rust/crates/ultron-python/Cargo.toml \
+        --manifest-path rust/crates/surf-python/Cargo.toml \
         --interpreter /opt/openjarvis/venv/bin/python \
         --out /tmp/openjarvis-rust-wheel && \
     uv pip install --python /opt/openjarvis/venv/bin/python --no-deps /tmp/openjarvis-rust-wheel/*.whl && \
@@ -97,5 +97,5 @@ USER openjarvis
 
 EXPOSE 8000
 
-ENTRYPOINT ["ultron"]
+ENTRYPOINT ["surf"]
 CMD ["serve", "--host", "0.0.0.0", "--port", "8000"]

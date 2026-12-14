@@ -20,7 +20,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
             "Route queries to the cheapest capable model "
-            "using Ultron learning/routing."
+            "using Surf learning/routing."
         ),
     )
     parser.add_argument(
@@ -61,8 +61,8 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        from ultron import Ultron
-        from ultron.learning.routing.router import (
+        from surf import Surf
+        from surf.learning.routing.router import (
             HeuristicRouter,
             build_routing_context,
         )
@@ -74,12 +74,12 @@ def main() -> None:
         )
         sys.exit(1)
 
-    # Initialize Ultron to discover available models
+    # Initialize Surf to discover available models
     try:
-        j = Ultron(engine_key=args.engine)
+        j = Surf(engine_key=args.engine)
     except Exception as exc:
         print(
-            f"Error: could not initialize Ultron -- {exc}\n\n"
+            f"Error: could not initialize Surf -- {exc}\n\n"
             "Make sure your engine is running. For Ollama:\n"
             "  ollama serve\n"
             "  ollama pull qwen3:8b\n\n"
@@ -111,7 +111,7 @@ def main() -> None:
 
     # Select the model using the chosen strategy
     if args.strategy == "bandit":
-        from ultron.learning.routing.learned_router import LearnedRouterPolicy
+        from surf.learning.routing.learned_router import LearnedRouterPolicy
 
         router = LearnedRouterPolicy()
         selected_model = router.select_model(context)

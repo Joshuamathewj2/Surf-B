@@ -8,9 +8,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from ultron.agents._stubs import AgentResult, BaseAgent
-from ultron.core.events import EventBus, EventType
-from ultron.sandbox.runner import (
+from surf.agents._stubs import AgentResult, BaseAgent
+from surf.core.events import EventBus, EventType
+from surf.sandbox.runner import (
     _OUTPUT_END,
     _OUTPUT_START,
     ContainerRunner,

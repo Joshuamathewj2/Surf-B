@@ -6,10 +6,10 @@ from collections.abc import AsyncIterator, Sequence
 from typing import Any, Dict, List
 from unittest import mock
 
-from ultron.core.events import EventBus, EventType
-from ultron.core.types import Message, Role, TelemetryRecord
-from ultron.engine._base import InferenceEngine
-from ultron.telemetry.wrapper import instrumented_generate
+from surf.core.events import EventBus, EventType
+from surf.core.types import Message, Role, TelemetryRecord
+from surf.engine._base import InferenceEngine
+from surf.telemetry.wrapper import instrumented_generate
 
 
 class _StubEngine(InferenceEngine):

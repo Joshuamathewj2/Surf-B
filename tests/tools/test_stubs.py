@@ -6,13 +6,13 @@ import json
 
 import pytest
 
-from ultron.core.events import EventBus, EventType
-from ultron.core.types import ToolCall, ToolResult
-from ultron.security.audit import AuditLogger
-from ultron.security.capabilities import DEFAULT_TOOL_CAPABILITIES
-from ultron.security.types import ThreatLevel
-from ultron.tools._stubs import BaseTool, ToolExecutor, ToolSpec
-from ultron.tools.code_interpreter import CodeInterpreterTool
+from surf.core.events import EventBus, EventType
+from surf.core.types import ToolCall, ToolResult
+from surf.security.audit import AuditLogger
+from surf.security.capabilities import DEFAULT_TOOL_CAPABILITIES
+from surf.security.types import ThreatLevel
+from surf.tools._stubs import BaseTool, ToolExecutor, ToolSpec
+from surf.tools.code_interpreter import CodeInterpreterTool
 
 # ---------------------------------------------------------------------------
 # Helpers

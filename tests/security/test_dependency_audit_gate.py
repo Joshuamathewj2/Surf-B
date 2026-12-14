@@ -253,14 +253,14 @@ def test_own_native_project_is_covered_by_the_separate_rust_audit(tmp_path):
     path = tmp_path / "uv.lock"
     path.write_text(
         '[[package]]\nname="openjarvis-rust"\n'
-        'source={directory="rust/crates/ultron-python"}\n'
+        'source={directory="rust/crates/surf-python"}\n'
         '[[package]]\nname="example"\nversion="1.2.3"\n'
         'source={registry="https://pypi.org/simple"}\n'
     )
     assert gate.lock_packages(path, "uv.lock") == [
         {"name": "example", "version": "1.2.3"}
     ]
-    path.write_text(path.read_text().replace("rust/crates/ultron-python", "elsewhere"))
+    path.write_text(path.read_text().replace("rust/crates/surf-python", "elsewhere"))
     with pytest.raises(gate.AuditError, match="Unreviewed"):
         gate.lock_packages(path, "uv.lock")
 

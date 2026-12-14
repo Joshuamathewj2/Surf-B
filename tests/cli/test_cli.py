@@ -10,12 +10,12 @@ from unittest import mock
 
 from click.testing import CliRunner
 
-import ultron
-from ultron.cli import cli, main
+import surf
+from surf.cli import cli, main
 
 
 class TestMainEntryPoint:
-    """Tests for the ``ultron`` console script entry point."""
+    """Tests for the ``surf`` console script entry point."""
 
     def test_windows_reconfigures_stdout_to_utf8(self) -> None:
         """On Windows, main() must reconfigure stdout/stderr to UTF-8 so that
@@ -27,7 +27,7 @@ class TestMainEntryPoint:
             mock.patch.object(sys, "platform", "win32"),
             mock.patch.object(sys, "stdout", stdout_mock),
             mock.patch.object(sys, "stderr", stderr_mock),
-            mock.patch("ultron.cli.cli") as cli_mock,
+            mock.patch("surf.cli.cli") as cli_mock,
         ):
             main()
         stdout_mock.reconfigure.assert_called_once_with(
@@ -44,7 +44,7 @@ class TestMainEntryPoint:
         with (
             mock.patch.object(sys, "platform", "linux"),
             mock.patch.object(sys, "stdout", stdout_mock),
-            mock.patch("ultron.cli.cli") as cli_mock,
+            mock.patch("surf.cli.cli") as cli_mock,
         ):
             main()
         stdout_mock.reconfigure.assert_not_called()
@@ -55,12 +55,12 @@ class TestCLI:
     def test_help(self) -> None:
         result = CliRunner().invoke(cli, ["--help"])
         assert result.exit_code == 0
-        assert "Ultron" in result.output
+        assert "Surf" in result.output
 
     def test_version(self) -> None:
         result = CliRunner().invoke(cli, ["--version"])
         assert result.exit_code == 0
-        assert ultron.__version__ in result.output
+        assert surf.__version__ in result.output
 
     def test_ask_requires_query(self) -> None:
         result = CliRunner().invoke(cli, ["ask"])
@@ -88,12 +88,6 @@ class TestCLI:
         assert "search" in result.output
         assert "stats" in result.output
 
-    def test_mine_subcommands_exist(self) -> None:
-        result = CliRunner().invoke(cli, ["mine", "--help"])
-        assert result.exit_code == 0
-        assert "doctor" in result.output
-        assert "start" in result.output
-        assert "stop" in result.output
 
     def test_telemetry_subcommands_exist(self) -> None:
         result = CliRunner().invoke(cli, ["telemetry", "--help"])
@@ -126,9 +120,9 @@ class TestCLI:
         config_dir = tmp_path / ".openjarvis"
         config_path = config_dir / "config.toml"
         with (
-            mock.patch("ultron.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
-            mock.patch("ultron.cli.init_cmd.DEFAULT_CONFIG_PATH", config_path),
-            mock.patch("ultron.cli.init_cmd.PrivacyScanner"),
+            mock.patch("surf.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
+            mock.patch("surf.cli.init_cmd.DEFAULT_CONFIG_PATH", config_path),
+            mock.patch("surf.cli.init_cmd.PrivacyScanner"),
         ):
             result = CliRunner().invoke(
                 cli, ["init", "--engine", "ollama", "--no-download"]
@@ -156,8 +150,8 @@ class TestCLI:
             return original_write_text(path, data, *args, **kwargs)
 
         with (
-            mock.patch("ultron.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
-            mock.patch("ultron.cli.init_cmd.DEFAULT_CONFIG_PATH", config_path),
+            mock.patch("surf.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
+            mock.patch("surf.cli.init_cmd.DEFAULT_CONFIG_PATH", config_path),
             mock.patch.object(Path, "read_text", autospec=True, side_effect=read_text),
             mock.patch.object(
                 Path, "write_text", autospec=True, side_effect=write_text
@@ -178,8 +172,8 @@ class TestCLI:
         config_path.write_text(original, encoding="utf-8")
 
         with (
-            mock.patch("ultron.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
-            mock.patch("ultron.cli.init_cmd.DEFAULT_CONFIG_PATH", config_path),
+            mock.patch("surf.cli.init_cmd.DEFAULT_CONFIG_DIR", config_dir),
+            mock.patch("surf.cli.init_cmd.DEFAULT_CONFIG_PATH", config_path),
         ):
             rejected = CliRunner().invoke(
                 cli,
@@ -192,7 +186,7 @@ class TestCLI:
             )
 
         assert rejected.exit_code != 0
-        assert "ultron init --preset chat-simple --force" in " ".join(
+        assert "surf init --preset chat-simple --force" in " ".join(
             rejected.output.split()
         )
         assert confirmed.exit_code == 0
@@ -206,7 +200,7 @@ class TestStartupResilience:
     """Importing the CLI must not force heavy/native deps (#404, #309).
 
     A broken or slow numpy on Windows otherwise raises at import time and takes
-    down every `ultron` command — including `ultron serve` — because the CLI
+    down every `surf` command — including `surf serve` — because the CLI
     eagerly pulls the deep-research command chain (-> embeddings -> numpy).
     """
 
@@ -214,7 +208,7 @@ class TestStartupResilience:
         # Run in a fresh subprocess: the pytest session itself almost certainly
         # has numpy loaded from other tests, so an in-process check is useless.
         code = (
-            "import ultron.cli, sys; "
+            "import surf.cli, sys; "
             "leaked=[m for m in sys.modules if m=='numpy' or m.startswith('numpy.')]; "
             "assert not leaked, leaked; "
             "print('numpy-free')"
@@ -223,6 +217,6 @@ class TestStartupResilience:
             [sys.executable, "-c", code], capture_output=True, text=True
         )
         assert result.returncode == 0, (
-            "importing ultron.cli pulled in numpy (a broken numpy would then "
-            f"crash `ultron serve`):\nstdout={result.stdout}\nstderr={result.stderr}"
+            "importing surf.cli pulled in numpy (a broken numpy would then "
+            f"crash `surf serve`):\nstdout={result.stdout}\nstderr={result.stderr}"
         )

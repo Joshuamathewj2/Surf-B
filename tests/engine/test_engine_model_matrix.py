@@ -5,11 +5,11 @@ from __future__ import annotations
 import httpx
 import pytest
 
-from ultron.core.registry import EngineRegistry
-from ultron.core.types import Message, Role
-from ultron.engine._base import EngineConnectionError
-from ultron.engine.ollama import OllamaEngine
-from ultron.engine.openai_compat_engines import (
+from surf.core.registry import EngineRegistry
+from surf.core.types import Message, Role
+from surf.engine._base import EngineConnectionError
+from surf.engine.ollama import OllamaEngine
+from surf.engine.openai_compat_engines import (
     AppleFmEngine,
     ExoEngine,
     LemonadeEngine,

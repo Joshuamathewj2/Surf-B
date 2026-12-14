@@ -50,7 +50,7 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        from ultron import Ultron
+        from surf import Surf
     except ImportError:
         print(
             "Error: openjarvis is not installed. "
@@ -81,10 +81,10 @@ def main() -> None:
     print("-" * 60)
 
     try:
-        j = Ultron(model=args.model, engine_key=args.engine)
+        j = Surf(model=args.model, engine_key=args.engine)
     except Exception as exc:
         print(
-            f"Error: could not initialize Ultron -- {exc}\n\n"
+            f"Error: could not initialize Surf -- {exc}\n\n"
             "Make sure your engine is running. For Ollama:\n"
             "  ollama serve\n"
             "  ollama pull qwen3:8b\n\n"

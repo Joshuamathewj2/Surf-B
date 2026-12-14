@@ -1,12 +1,12 @@
-site_name: Ultron
-site_url: https://codeWithNitish01.github.io/OpenUltron/
+site_name: Surf
+site_url: https://Joshuamathewj2.github.io/Surf/
 site_description: Personal AI, On Personal Devices
-site_author: Ultron Contributors
-repo_url: https://github.com/codeWithNitish01/OpenUltron
-repo_name: codeWithNitish01/OpenUltron
+site_author: Surf Contributors
+repo_url: https://github.com/Joshuamathewj2/Surf
+repo_name: Joshuamathewj2/Surf
 edit_uri: edit/main/docs/
 
-copyright: Copyright &copy; 2026 Ultron Contributors
+copyright: Copyright &copy; 2026 Surf Contributors
 
 theme:
   name: material
@@ -56,7 +56,6 @@ plugins:
   - gen-files:
       scripts:
         - docs/gen_ref_pages.py
-        - docs/gen_install_script.py
   - literate-nav:
       nav_file: SUMMARY.md
   - mkdocstrings:
@@ -139,7 +138,7 @@ extra:
     index_name: ""   # e.g. "openjarvis"
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/codeWithNitish01/OpenUltron
+      link: https://github.com/Joshuamathewj2/Surf
 
 nav:
   - Home: index.md
@@ -176,9 +175,6 @@ nav:
   - API Reference: api-reference/
   - User Guide:
       - CLI: user-guide/cli.md
-      - Pearl CLI: user-guide/pearl.md
-      - Pearl Mining: user-guide/mining.md
-      - Pearl Mining on Apple Silicon: user-guide/mining-apple-silicon.md
       - Python SDK: user-guide/python-sdk.md
       - Morning Digest: user-guide/morning-digest.md
       - Deep Research: user-guide/deep-research.md
@@ -191,7 +187,6 @@ nav:
       - Memory: user-guide/memory.md
       - External MCP Servers: user-guide/mcp-external-servers.md
       - Scheduler: user-guide/scheduler.md
-      - Telemetry: user-guide/telemetry.md
       - Evaluations: user-guide/evaluations.md
       - Benchmarks: user-guide/benchmarks.md
       - System Access: user-guide/system-access.md
@@ -200,5 +195,3 @@ nav:
       - LLM-guided spec search: user-guide/llm-guided-spec-search.md
   - Roadmap: development/roadmap.md
   - Development:
-      - Mining: development/mining.md
-      - Pearl Model Enablement: development/pearl-model-enablement.md

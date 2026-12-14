@@ -12,10 +12,10 @@ from __future__ import annotations
 import json
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from ultron.evals.core.dataset import DatasetProvider
-from ultron.evals.core.runner import EvalRunner
-from ultron.evals.core.scorer import Scorer
-from ultron.evals.core.types import EvalRecord, RunConfig
+from surf.evals.core.dataset import DatasetProvider
+from surf.evals.core.runner import EvalRunner
+from surf.evals.core.scorer import Scorer
+from surf.evals.core.types import EvalRecord, RunConfig
 
 
 class _FailingBackend:

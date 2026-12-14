@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Ultron are documented in this file.
+All notable changes to Surf are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
@@ -15,7 +15,7 @@ Apple's `apple-fm-sdk` directly, with no HTTP hop and no second process whose
 CPU draw would land inside the same energy measurement window. Install with
 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer uv sync --extra afm`
 (the SDK compiles Swift bindings, so a full Xcode is required), then
-`ultron ask --engine afm --model afm-3-core "..."`. Requires an Apple Silicon
+`surf ask --engine afm --model afm-3-core "..."`. Requires an Apple Silicon
 Mac on macOS 26+ with Apple Intelligence enabled.
 
 Token counts are real, via `SystemLanguageModel.token_count` (added in SDK
@@ -54,7 +54,7 @@ on an M1 Pro, one generation drew 0.98 J on the ANE against 0.014 J on the
 GPU rail — 70x — where an MLX matmul on the same machine drew 8.99 J on the
 GPU and nothing on the ANE.
 
-**Vision input for `ultron ask`** — attach images to a query with
+**Vision input for `surf ask`** — attach images to a query with
 `-i`/`--image` (repeatable) or capture the current screen with
 `-S`/`--screen`, for vision-capable models such as `gemma3:4b`. Images flow
 through `Message.images` into Ollama's `/api/chat` `images` field; text-only
@@ -62,7 +62,7 @@ requests are unaffected. A privacy guard warns before any image is sent to a
 non-local engine, and the security guardrail now preserves images when it
 sanitizes a flagged prompt. Screen capture uses the built-in Windows .NET
 stack with `mss`/`Pillow` fallbacks on other platforms. Adds the
-`ULTRON_NUM_CTX` environment variable to tune the Ollama context window
+`SURF_NUM_CTX` environment variable to tune the Ollama context window
 (default `16384`).
 
 ### Fixed
@@ -74,7 +74,7 @@ raised on every machine, so the CPU-time fallback -- `wall_clock x TDP x 0.60`
 split by four hardcoded ratios -- was the only path that ever ran. It read no
 counters and no utilization, so a ten-second sleep and a ten-second generation
 produced identical joules, and every Apple Silicon figure in the telemetry DB,
-eval traces and `ultron bench` came from it. Renaming the import would not
+eval traces and `surf bench` came from it. Renaming the import would not
 have helped: `zeus.device.soc` landed on zeus master after the last zeus
 release, so no published `zeus-ml` contains it, and `zeus-ml` has no `apple`
 extra either. `energy-apple` now installs `zeus-apple-silicon`, the IOReport
@@ -105,7 +105,7 @@ the session's `instructions` rather than being prefixed onto the prompt as
 prompt-token count.
 
 **`scripts/setup-energy-monitor.sh` did not exist**, though
-`ultron bench --setup-energy` built a path to it and offered to run it -- so
+`surf bench --setup-energy` built a path to it and offered to run it -- so
 the offer silently did nothing.
 
 ### Security
@@ -118,7 +118,7 @@ credential safe for WebSocket protocol syntax and does not encrypt it, so use
 `wss://` for remote connections.
 
 The former `?token=<key>` WebSocket authentication path is no longer accepted.
-Custom browser clients must migrate to the `ultron.auth.v1` subprotocol
+Custom browser clients must migrate to the `surf.auth.v1` subprotocol
 format documented in the API server guide.
 
 ## [1.0.2] - 2026-05-24
@@ -134,10 +134,10 @@ for Windows that missed the v1.0.1 cutoff.
 **`openjarvis/traces/` missing from the v1.0.1 PyPI wheel** (#372).
 The `.gitignore` carried an unanchored `traces/` pattern, which
 hatchling honored at wheel-build time and matched the runtime module
-`src/ultron/traces/` — silently dropping the whole package. Every
+`src/surf/traces/` — silently dropping the whole package. Every
 fresh `pip install openjarvis==1.0.1` then failed at import with
-`ModuleNotFoundError: No module named 'ultron.traces'` on the
-first `ultron ask`, learning, or server call. Anchored the pattern to
+`ModuleNotFoundError: No module named 'surf.traces'` on the
+first `surf ask`, learning, or server call. Anchored the pattern to
 `/traces/`. Verified: a clean `uv build` now produces a wheel
 containing all four `traces/` files.
 
@@ -150,7 +150,7 @@ transitively.
 
 **Windows RAM detection returning `0.0 GB`** (#373). The Windows
 branch of `_total_ram_gb()` (via `GlobalMemoryStatusEx`) landed after
-the v1.0.1 cutoff, so v1.0.1 users still saw `0.0 GB` from `ultron
+the v1.0.1 cutoff, so v1.0.1 users still saw `0.0 GB` from `surf
 init`. Now shipping in the wheel. A new `windows-latest` CI job runs
 the real `GlobalMemoryStatusEx` path on every PR as a regression
 guard.
@@ -170,7 +170,7 @@ logic is covered by unit tests.
 handshake failure` (the domain is community-operated and had a broken
 TLS config). The canonical installer is now served from the
 project-controlled GitHub Pages site at
-`https://codeWithNitish01.github.io/OpenUltron/install.sh`, generated from
+`https://Joshuamathewj2.github.io/Surf/install.sh`, generated from
 the same `scripts/install/install.sh` at docs-build time. The README
 also documents the WSL2 path for Windows and the `uv` prerequisite
 for the desktop binary, and the installer bails early with a clear
@@ -197,9 +197,9 @@ PyPI and isn't a properly-packaged Python project as of v1.0.1) —
 see `docs/learning/ace.md` for the install path and trace-adapter
 behavior.
 
-**`ultron self-update`** subcommand. Detects how Ultron was
+**`surf self-update`** subcommand. Detects how Surf was
 installed (pip, uv tool, editable git checkout) by inspecting
-`ultron.__file__`, then runs the right upgrade command. Supports
+`surf.__file__`, then runs the right upgrade command. Supports
 `--check` (print the command without running) and `-y` (skip the
 confirmation prompt). The post-command "new version available" hint
 now points users at this command instead of guessing at the right
@@ -233,7 +233,7 @@ correct for editable installs). Now fires on every interactive
 command (`doctor`, `init`, `quickstart`, `model`, `agents`, `skill`,
 `memory`, `bench`, `telemetry`, `config`, `eval`, `optimize`, plus
 the original three) and uses install-detection to print the right
-upgrade command. Honors `ULTRON_NO_UPDATE_CHECK=1` and `CI=true` to
+upgrade command. Honors `SURF_NO_UPDATE_CHECK=1` and `CI=true` to
 stay silent in automation.
 
 **Desktop app version bumped 0.1.0 → 1.0.1** across
@@ -248,9 +248,9 @@ compare against.
   short-circuits on env opt-out before checking the config. Callers
   that want the raw "is the config flag set" semantic should read
   `cfg.enabled` directly.
-- **Editable-git users running `ultron self-update`** get the
+- **Editable-git users running `surf self-update`** get the
   detected `git pull && uv sync` command pointed at their actual
-  checkout, not `~/Ultron`. If you'd come to rely on the
+  checkout, not `~/Surf`. If you'd come to rely on the
   hardcoded path, update your muscle memory.
 
 ## [1.0.0] - 2026-05-15
@@ -266,7 +266,7 @@ Companion blog post:
 **Five composable primitives.** Intelligence, Engine, Agents, Tools & Memory,
 and Learning each sit behind a single typed interface — any slot is
 substitutable without touching the rest. The composition layer is
-`UltronSystem` in `src/ultron/system.py`, driven by a TOML config.
+`SurfSystem` in `src/surf/system.py`, driven by a TOML config.
 
 **Built-in agents across three execution modes.** Eight agents spanning a
 single-turn chat baseline, a deep-research agent with inline citations,
@@ -275,7 +275,7 @@ for long-horizon workflows. Execution modes cover on-demand, scheduled,
 and continuous.
 
 **Starter presets.** Eight preset configs installable via
-`ultron init --preset <name>` bundle an agent with a hardware-appropriate
+`surf init --preset <name>` bundle an agent with a hardware-appropriate
 engine, connectors, and tools. Variants cover Apple Silicon, Linux GPU
 servers, and CPU-only laptops, plus a quickstart for LLM-guided spec search.
 
@@ -287,20 +287,20 @@ in `engine/_discovery.py` picks a sensible default per host.
 ### Added — hybrid local-cloud capabilities
 
 **Per-query routing via a query-complexity analyzer**
-(`src/ultron/learning/routing/complexity.py`). Produces a 0.0–1.0
+(`src/surf/learning/routing/complexity.py`). Produces a 0.0–1.0
 complexity score with code/math/reasoning signals and a suggested token
 budget, populating `RoutingContext` so easy queries stay local and only
 queries that need frontier capability escalate.
 
-**LLM-guided spec search** (`src/ultron/learning/spec_search/`).
+**LLM-guided spec search** (`src/surf/learning/spec_search/`).
 `SpecSearchOrchestrator` wires diagnose → plan → execute → gate into a
 single learning session: a frontier model reads traces, proposes
 coordinated edits across all five primitives, and a held-out benchmark
 gate (`gate/benchmark_gate.py`, `gate/regression.py`, `gate/cold_start.py`)
 accepts only non-regressing edits. Ships with the `spec-search-quickstart`
-preset and a runnable tutorial at `examples/ultron/spec_search_quickstart.py`.
+preset and a runnable tutorial at `examples/surf/spec_search_quickstart.py`.
 
-**Six hybrid coordination paradigms** in `src/ultron/agents/hybrid/`.
+**Six hybrid coordination paradigms** in `src/surf/agents/hybrid/`.
 Each paradigm pairs a local student with a frontier cloud teacher under
 a different orchestration shape, as `LocalCloudAgent` subclasses:
 
@@ -311,7 +311,7 @@ a different orchestration shape, as `LocalCloudAgent` subclasses:
 - `skillorchestra` — per-query router across local skills
 - `toolorchestra` — RL'd local model with a tool pool
 
-A runner CLI (`python -m ultron.agents.hybrid.runner --cell <name>`)
+A runner CLI (`python -m surf.agents.hybrid.runner --cell <name>`)
 and a 35-cell experiment registry (one TOML per method × benchmark ×
 model triple) let researchers run, score, and compare these on equal
 footing. Includes a Modal-backed SWE-bench-Verified harness scorer
@@ -385,15 +385,15 @@ existing 30+ benchmark suite.
 - **Skills benchmark harness** — 4-condition PinchBench evaluation.
   - I3 fix: `skill_few_shot_examples` wired through SystemBuilder -> `_run_agent` -> `ToolUsingAgent` -> `native_react.REACT_SYSTEM_PROMPT`
   - `SkillBenchmarkRunner` — 4-condition x N-seed x M-task sweep with markdown report
-  - `UltronAgentBackend` accepts `skills_enabled` and `overlay_dir` kwargs
+  - `SurfAgentBackend` accepts `skills_enabled` and `overlay_dir` kwargs
   - Conditions: `no_skills`, `skills_on`, `skills_optimized_dspy`, `skills_optimized_gepa`
 
 - **CLI commands:**
-  - `ultron skill list` / `info` / `run` / `install` / `sync` / `sources` / `update` / `remove` / `search`
-  - `ultron skill discover` — mine traces for recurring tool patterns
-  - `ultron skill show-overlay` — inspect optimization output
-  - `ultron optimize skills` — run DSPy/GEPA per-skill optimization
-  - `ultron bench skills` — run the PinchBench skills benchmark
+  - `surf skill list` / `info` / `run` / `install` / `sync` / `sources` / `update` / `remove` / `search`
+  - `surf skill discover` — mine traces for recurring tool patterns
+  - `surf skill show-overlay` — inspect optimization output
+  - `surf optimize skills` — run DSPy/GEPA per-skill optimization
+  - `surf bench skills` — run the PinchBench skills benchmark
 
 - **Agent prompt improvement:**
   - `native_react.REACT_SYSTEM_PROMPT` now includes "Using Skills" guidance that teaches agents to distinguish executable vs. instructional skill responses
@@ -414,14 +414,14 @@ existing 30+ benchmark suite.
 
 ### Examples & Tutorials
 
-- `examples/ultron/spec_search_quickstart.py` — runnable end-to-end
+- `examples/surf/spec_search_quickstart.py` — runnable end-to-end
   LLM-guided spec search session.
 - `docs/user-guide/llm-guided-spec-search.md` — paper-aligned user guide.
 - `docs/architecture/learning.md` — Learning primitive deep-dive covering
   routing, spec search, optimizers, and the orchestrator.
 - `docs/tutorials/` — code-companion, deep-research, messaging-hub,
   scheduled-ops, and skills-workflow walkthroughs.
-- `src/ultron/agents/hybrid/registry/*.toml` — 35-cell registry of
+- `src/surf/agents/hybrid/registry/*.toml` — 35-cell registry of
   paradigm × benchmark × model experiments.
 
 ### Migration from 0.x
@@ -429,8 +429,8 @@ existing 30+ benchmark suite.
 - **`learning/distillation/` is now `learning/spec_search/`.** The
   subsystem was renamed to match the LLM-guided spec search semantics
   documented in the companion paper. Update any imports
-  (`from ultron.learning.distillation.*` →
-  `from ultron.learning.spec_search.*`). The `ultron distillation`
+  (`from surf.learning.distillation.*` →
+  `from surf.learning.spec_search.*`). The `surf distillation`
   CLI command is removed; use `spec_search`-prefixed config keys instead.
 - **`_third_party.toml` no longer ships default paths.** Set
   `HERMES_AGENT_PATH` and `OPENCLAW_PATH` env vars to point at your
@@ -438,7 +438,7 @@ existing 30+ benchmark suite.
   missing or empty paths now raise `ThirdPartyNotFoundError` with an
   actionable hint.
 - **Engine `generate_full` return shape extended.**
-  `UltronAgentBackend.generate_full` and `UltronDirectBackend.generate_full`
+  `SurfAgentBackend.generate_full` and `SurfDirectBackend.generate_full`
   now return the spec §6.2 extended fields (`energy_joules`,
   `peak_power_w`, `tool_calls`, `turn_count`, `framework`,
   `framework_commit`, `error`). Existing callers that didn't read these
@@ -449,7 +449,7 @@ existing 30+ benchmark suite.
 - **Trace metadata flow** — `ToolResult.metadata` now propagates through `TOOL_CALL_END` event to `TraceStep.metadata` (was silently dropped at the event-bus boundary).
 - **TaintSet JSON serialization** — `ToolExecutor._json_safe_metadata()` filters non-JSON-serializable values (like `TaintSet`) from event payloads before they reach `TraceStore`.
 - **Non-dict YAML frontmatter** — source resolvers handle `yaml.safe_load()` returning a string instead of a dict (discovered on real OpenClaw imports).
-- **OpenClaw category/name queries** — `ultron skill install openclaw:owner/slug` now correctly splits into category + name match.
+- **OpenClaw category/name queries** — `surf skill install openclaw:owner/slug` now correctly splits into category + name match.
 - **SkillDiscovery trace compatibility** — `_extract_tool_sequence` reads from `step.input["tool"]` (the actual `TraceStep` format), not the nonexistent `step.tool_name` attribute.
 - **LearningOrchestrator skill trigger** — `_maybe_optimize_skills` runs BEFORE the SFT-data short-circuit (skills are tagged via trace metadata, not mined as SFT pairs).
 - **PinchBenchScorer constructor** — `SkillBenchmarkRunner` constructs `PinchBenchScorer(judge_backend, model)` instead of no-args.

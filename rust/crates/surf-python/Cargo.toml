@@ -1,0 +1,32 @@
+[package]
+name = "openjarvis-python"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "openjarvis_rust"
+crate-type = ["cdylib"]
+
+[dependencies]
+openjarvis-core = { path = "../surf-core" }
+openjarvis-engine = { path = "../surf-engine" }
+openjarvis-security = { path = "../surf-security" }
+openjarvis-tools = { path = "../surf-tools" }
+openjarvis-agents = { path = "../surf-agents" }
+openjarvis-traces = { path = "../surf-traces" }
+openjarvis-telemetry = { path = "../surf-telemetry" }
+openjarvis-learning = { path = "../surf-learning" }
+openjarvis-mcp = { path = "../surf-mcp" }
+openjarvis-sessions = { path = "../surf-sessions" }
+openjarvis-workflow = { path = "../surf-workflow" }
+openjarvis-skills = { path = "../surf-skills" }
+openjarvis-recipes = { path = "../surf-recipes" }
+openjarvis-templates = { path = "../surf-templates" }
+openjarvis-a2a = { path = "../surf-a2a" }
+openjarvis-scheduler = { path = "../surf-scheduler" }
+pyo3 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+once_cell = { workspace = true }
+parking_lot = { workspace = true }

@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from ultron.connectors._stubs import Document
-from ultron.connectors.pipeline import IngestionPipeline
-from ultron.connectors.store import KnowledgeStore
+from surf.connectors._stubs import Document
+from surf.connectors.pipeline import IngestionPipeline
+from surf.connectors.store import KnowledgeStore
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -473,12 +473,12 @@ def test_reingest_edited_document_replaces_stale_chunks(
     """
     doc_id = "obsidian:notes/setup.md"
     IngestionPipeline(store).ingest(
-        [_make_doc(doc_id=doc_id, content="Use ultron connect obsidian --path.")]
+        [_make_doc(doc_id=doc_id, content="Use surf connect obsidian --path.")]
     )
     assert store.count() == 1
 
     n = IngestionPipeline(store).ingest(
-        [_make_doc(doc_id=doc_id, content="Use ultron deep-research-setup instead.")]
+        [_make_doc(doc_id=doc_id, content="Use surf deep-research-setup instead.")]
     )
 
     assert n == 1

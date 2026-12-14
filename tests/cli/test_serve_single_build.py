@@ -1,4 +1,4 @@
-"""Regression tests for #263 — ``ultron serve`` must build the system once.
+"""Regression tests for #263 — ``surf serve`` must build the system once.
 
 serve.py used to construct all heavy components inline and then call
 ``SystemBuilder(config).build()`` a second time inside the scheduler block,
@@ -7,7 +7,7 @@ the channel and re-creating the agent manager — ~30-40s of redundant work.
 
 These tests pin the fix:
 
-1. ``SystemBuilder.build`` is never called during ``ultron serve`` startup
+1. ``SystemBuilder.build`` is never called during ``surf serve`` startup
    (the duplicate build is gone).
 2. The ``AgentExecutor`` still receives a system exposing the attributes it
    actually reads: ``tool_executor``, ``session_store``, ``memory_backend``,
@@ -22,14 +22,14 @@ from unittest.mock import MagicMock, patch
 import pytest
 from click.testing import CliRunner
 
-from ultron.cli import cli
+from surf.cli import cli
 
 pytest.importorskip("fastapi")
 pytest.importorskip("uvicorn")
 
-# ``ultron.cli.serve`` as an attribute resolves to the click *command*
+# ``surf.cli.serve`` as an attribute resolves to the click *command*
 # (re-exported on the package); grab the real module to monkeypatch its globals.
-serve_mod = importlib.import_module("ultron.cli.serve")
+serve_mod = importlib.import_module("surf.cli.serve")
 
 
 def _fake_engine() -> MagicMock:
@@ -52,10 +52,10 @@ def _repopulate_registries() -> None:
     import importlib
     import sys
 
-    import ultron.agents  # noqa: F401
-    import ultron.tools  # noqa: F401
-    import ultron.tools.storage  # noqa: F401
-    from ultron.core.registry import (
+    import surf.agents  # noqa: F401
+    import surf.tools  # noqa: F401
+    import surf.tools.storage  # noqa: F401
+    from surf.core.registry import (
         AgentRegistry,
         MemoryRegistry,
         ToolRegistry,
@@ -63,9 +63,7 @@ def _repopulate_registries() -> None:
 
     if not AgentRegistry.keys():
         for mod_name in list(sys.modules):
-            if mod_name.startswith("ultron.agents.") and not mod_name.endswith(
-                "_stubs"
-            ):
+            if mod_name.startswith("surf.agents.") and not mod_name.endswith("_stubs"):
                 try:
                     importlib.reload(sys.modules[mod_name])
                 except Exception:
@@ -74,7 +72,7 @@ def _repopulate_registries() -> None:
     if not ToolRegistry.keys():
         for mod_name in list(sys.modules):
             if (
-                mod_name.startswith("ultron.tools.")
+                mod_name.startswith("surf.tools.")
                 and not mod_name.endswith("_stubs")
                 and not mod_name.endswith("agent_tools")
             ):
@@ -85,7 +83,7 @@ def _repopulate_registries() -> None:
 
     if not MemoryRegistry.keys():
         for mod_name in list(sys.modules):
-            if mod_name.startswith("ultron.tools.storage.") and not mod_name.endswith(
+            if mod_name.startswith("surf.tools.storage.") and not mod_name.endswith(
                 "_stubs"
             ):
                 try:
@@ -103,17 +101,17 @@ def _run_serve(
     security_primitives=None,
     channel_backend=None,
 ):
-    """Invoke ``ultron serve`` with all heavy/blocking pieces stubbed out.
+    """Invoke ``surf serve`` with all heavy/blocking pieces stubbed out.
 
     Returns the CliRunner result. The server is never actually started
     (``run_server`` is a no-op) and no real engine is contacted.
     """
-    from ultron.core.config import UltronConfig
-    from ultron.core.registry import MemoryRegistry
+    from surf.core.config import SurfConfig
+    from surf.core.registry import MemoryRegistry
 
     _repopulate_registries()
 
-    config = UltronConfig()
+    config = SurfConfig()
     # Keep the scheduler block alive (it owns the executor wiring under test)
     # while pointing every store at the temp dir.
     config.agent_manager.enabled = True
@@ -153,7 +151,7 @@ def _run_serve(
     monkeypatch.setattr(serve_mod, "discover_models", lambda *a, **k: {})
     if channel_backend is not None:
         monkeypatch.setattr(
-            "ultron.system.builder.SystemBuilder._resolve_channel",
+            "surf.system.builder.SystemBuilder._resolve_channel",
             lambda *args, **kwargs: channel_backend,
         )
 
@@ -164,18 +162,18 @@ def _run_serve(
     if security_primitives is None:
         security_primitives = (None, None, None)
     sec.capability_policy, sec.rate_limiter, sec.audit_logger = security_primitives
-    monkeypatch.setattr("ultron.security.setup_security", lambda *a, **k: sec)
+    monkeypatch.setattr("surf.security.setup_security", lambda *a, **k: sec)
 
     with (
         patch(
-            "ultron.system.builder.SystemBuilder.build",
+            "surf.system.builder.SystemBuilder.build",
             build_spy,
         ),
         patch(
-            "ultron.agents.executor.AgentExecutor.set_system",
+            "surf.agents.executor.AgentExecutor.set_system",
             set_system_spy,
         ),
-        patch("ultron.server.daemon.run_server", lambda *a, **k: None),
+        patch("surf.server.daemon.run_server", lambda *a, **k: None),
     ):
         return CliRunner().invoke(cli, ["serve"], catch_exceptions=False)
 
@@ -184,7 +182,7 @@ def test_serve_does_not_call_systembuilder_build(tmp_path, monkeypatch):
     """The redundant second full build is gone (#263)."""
     build_spy = MagicMock(
         side_effect=AssertionError(
-            "SystemBuilder.build() must not run during `ultron serve` startup "
+            "SystemBuilder.build() must not run during `surf serve` startup "
             "— it is the duplicate build #263 removed."
         )
     )
@@ -212,7 +210,7 @@ def test_serve_passes_environment_cors_origins(tmp_path, monkeypatch):
     )
     create_app = MagicMock(return_value=MagicMock())
 
-    with patch("ultron.server.app.create_app", create_app):
+    with patch("surf.server.app.create_app", create_app):
         result = _run_serve(
             tmp_path,
             monkeypatch,
@@ -277,14 +275,14 @@ def test_executor_receives_required_system_attrs(tmp_path, monkeypatch):
 
 
 def test_channel_system_receives_remote_security_primitives(tmp_path, monkeypatch):
-    from ultron.system import UltronSystem
+    from surf.system import SurfSystem
 
     captured = {}
 
     def _capture_wire(self, channel):
         captured["system"] = self
 
-    monkeypatch.setattr(UltronSystem, "wire_channel", _capture_wire)
+    monkeypatch.setattr(SurfSystem, "wire_channel", _capture_wire)
     policy = object()
     limiter = object()
     audit = object()

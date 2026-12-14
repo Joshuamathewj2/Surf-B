@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Surf logo, by Joshua">
+<title>Surf, built by Joshua</title>
+<circle cx="256" cy="256" r="248" fill="rgb(6, 14, 24)" stroke="rgb(25, 195, 230)" stroke-width="12"/>
+<path d="M82 205 C 160 170, 230 240, 300 205 S 400 170, 430 205" fill="none" stroke="rgb(220, 250, 255)" stroke-width="26" stroke-linecap="round"/>
+<path d="M82 277 C 160 242, 230 312, 300 277 S 400 242, 430 277" fill="none" stroke="rgb(25, 195, 230)" stroke-width="31" stroke-linecap="round"/>
+<path d="M82 349 C 160 314, 230 384, 300 349 S 400 314, 430 349" fill="none" stroke="rgb(10, 90, 160)" stroke-width="36" stroke-linecap="round"/>
+</svg>

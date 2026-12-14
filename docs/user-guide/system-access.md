@@ -42,12 +42,12 @@ enabled = ["shell_exec", "file_read", "file_write", "think"]
 ```
 
 There's a fuller version at
-`configs/ultron/examples/full-system-access.toml`.
+`configs/surf/examples/full-system-access.toml`.
 
 Then confirm the list actually resolved:
 
 ```bash
-python -c "from ultron.core.config import load_config; print(load_config().tools.enabled)"
+python -c "from surf.core.config import load_config; print(load_config().tools.enabled)"
 ```
 
 ---
@@ -99,9 +99,9 @@ What that translates to depends entirely on how you launched the agent:
 
 | Entry point | Behaviour |
 |-------------|-----------|
-| `ultron chat` | Prompts before each call. |
-| `ultron ask` | Auto-approves. |
-| `ultron agent ask` | Auto-approves. Pass `--no-yes` if you want prompts. |
+| `surf chat` | Prompts before each call. |
+| `surf ask` | Auto-approves. |
+| `surf agent ask` | Auto-approves. Pass `--no-yes` if you want prompts. |
 | HTTP server, desktop app | Auto-approves. Tools you added to an agent's toolkit count as pre-approved. |
 | Embedded via `SystemBuilder` | No callback is wired, so these tools fail closed. |
 
@@ -126,16 +126,16 @@ and Calendar all stay locked, and no config key will change that.
 Grant Full Disk Access to whichever process hosts the backend. Child processes
 inherit it:
 
-| How you run Ultron | Grant access to |
+| How you run Surf | Grant access to |
 |------------------------|-----------------|
-| CLI (`ultron ask`, `ultron chat`) | Your terminal (Terminal, iTerm, Warp) |
-| Desktop app | `Ultron.app`, which spawns `ultron serve` beneath it |
-| launchd (`deploy/launchd/com.openjarvis.plist`) | The `ultron` binary, as its own entry |
+| CLI (`surf ask`, `surf chat`) | Your terminal (Terminal, iTerm, Warp) |
+| Desktop app | `Surf.app`, which spawns `surf serve` beneath it |
+| launchd (`deploy/launchd/com.openjarvis.plist`) | The `surf` binary, as its own entry |
 
 System Settings, then Privacy & Security, then Full Disk Access, then **+**.
 
 A launchd daemon gets its own TCC context, so granting access to Terminal does
-nothing for it. Add `/usr/local/bin/ultron` separately.
+nothing for it. Add `/usr/local/bin/surf` separately.
 
 To check whether the grant took:
 
@@ -161,7 +161,7 @@ touch it.
 
 ## What you can't do
 
-There's no computer use. Ultron can't see your screen, move the pointer or
+There's no computer use. Surf can't see your screen, move the pointer or
 send keystrokes. No tool for it is registered and no input automation library
 appears anywhere in the codebase, so granting Accessibility or Screen Recording
 buys you nothing on its own.
@@ -209,4 +209,4 @@ For anything untrusted, reach for `docker_shell_exec` and
 - [Security](security.md) for scanners, the audit log and guardrails
 - [Tools](tools.md) for the full registry
 - [Code Assistant](code-assistant.md) for a narrower shell-enabled setup
-- [External MCP Servers](mcp-external-servers.md) for capabilities Ultron doesn't ship
+- [External MCP Servers](mcp-external-servers.md) for capabilities Surf doesn't ship

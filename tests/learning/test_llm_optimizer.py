@@ -1,4 +1,4 @@
-"""Tests for ultron.optimize.llm_optimizer module."""
+"""Tests for surf.optimize.llm_optimizer module."""
 
 from __future__ import annotations
 
@@ -8,11 +8,11 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from ultron.core.types import StepType, Trace, TraceStep
-from ultron.evals.core.backend import InferenceBackend
-from ultron.evals.core.types import RunSummary
-from ultron.learning.optimize.llm_optimizer import LLMOptimizer
-from ultron.learning.optimize.types import (
+from surf.core.types import StepType, Trace, TraceStep
+from surf.evals.core.backend import InferenceBackend
+from surf.evals.core.types import RunSummary
+from surf.learning.optimize.llm_optimizer import LLMOptimizer
+from surf.learning.optimize.types import (
     SampleScore,
     SearchDimension,
     SearchSpace,

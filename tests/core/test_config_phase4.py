@@ -1,13 +1,13 @@
-"""Tests for LearningConfig and its integration into UltronConfig."""
+"""Tests for LearningConfig and its integration into SurfConfig."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from ultron.core.config import (
+from surf.core.config import (
     HardwareInfo,
     LearningConfig,
-    UltronConfig,
+    SurfConfig,
     generate_default_toml,
     load_config,
 )
@@ -35,8 +35,8 @@ class TestLearningConfig:
         assert cfg.metrics.cost_weight == 0.3
         assert cfg.metrics.efficiency_weight == 0.3
 
-    def test_ultron_config_has_learning(self) -> None:
-        cfg = UltronConfig()
+    def test_surf_config_has_learning(self) -> None:
+        cfg = SurfConfig()
         assert hasattr(cfg, "learning")
         assert isinstance(cfg.learning, LearningConfig)
         assert cfg.learning.routing.policy == "heuristic"

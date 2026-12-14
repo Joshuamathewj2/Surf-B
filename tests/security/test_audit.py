@@ -6,9 +6,9 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ultron.core.events import EventBus, EventType
-from ultron.security.audit import AuditLogger
-from ultron.security.types import (
+from surf.core.events import EventBus, EventType
+from surf.security.audit import AuditLogger
+from surf.security.types import (
     ScanFinding,
     SecurityEvent,
     SecurityEventType,

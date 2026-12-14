@@ -1,7 +1,7 @@
 """Tests for the coding_assistant scorer."""
 
-from ultron.evals.core.types import EvalRecord
-from ultron.evals.scorers.coding_assistant import CodingAssistantScorer
+from surf.evals.core.types import EvalRecord
+from surf.evals.scorers.coding_assistant import CodingAssistantScorer
 
 
 def _make_record(buggy_code, test_code, originally_failing, originally_passing):

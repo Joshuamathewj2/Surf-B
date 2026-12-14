@@ -1,21 +1,24 @@
 # Installation
 
+!!! warning "Installers removed in Surf"
+    Surf ships no one-line installer (`install.sh` / `install.ps1` were removed). Install from source with the steps in the project [README](https://github.com/Joshuamathewj2/Surf#setup-windows).
+
 ## Platform-specific guides
 
 | Platform | One-liner | Detailed guide |
 |---|---|---|
-| **macOS** | `curl -fsSL https://codeWithNitish01.github.io/OpenUltron/install.sh \| bash` | [macOS install](macos.md) |
-| **Linux** | `curl -fsSL https://codeWithNitish01.github.io/OpenUltron/install.sh \| bash` | [Linux install](linux.md) |
-| **WSL2 on Windows** | `curl -fsSL https://codeWithNitish01.github.io/OpenUltron/install.sh \| bash` (run inside Ubuntu) | [WSL2 install](wsl2.md) |
-| **Native Windows** | `irm https://codeWithNitish01.github.io/OpenUltron/install.ps1 \| iex` | [Native Windows install](windows-native.md) |
-| **Desktop GUI** | Download from the [latest release](https://github.com/codeWithNitish01/OpenUltron/releases) | — |
+| **macOS** | `curl -fsSL https://Joshuamathewj2.github.io/Surf/install.sh \| bash` | [macOS install](macos.md) |
+| **Linux** | `curl -fsSL https://Joshuamathewj2.github.io/Surf/install.sh \| bash` | [Linux install](linux.md) |
+| **WSL2 on Windows** | `curl -fsSL https://Joshuamathewj2.github.io/Surf/install.sh \| bash` (run inside Ubuntu) | [WSL2 install](wsl2.md) |
+| **Native Windows** | `irm https://Joshuamathewj2.github.io/Surf/install.ps1 \| iex` | [Native Windows install](windows-native.md) |
+| **Desktop GUI** | Download from the [latest release](https://github.com/Joshuamathewj2/Surf/releases) | — |
 
 The bash and PowerShell installers do the same thing on their respective hosts. The rest of this page documents the bash installer in detail; the [native Windows guide](windows-native.md) is the equivalent reference for PowerShell.
 
 ## Bash installer
 
 ```bash
-curl -fsSL https://codeWithNitish01.github.io/OpenUltron/install.sh | bash
+curl -fsSL https://Joshuamathewj2.github.io/Surf/install.sh | bash
 ```
 
 The installer downloads everything for you — including [uv](https://docs.astral.sh/uv/)
@@ -26,10 +29,10 @@ model. **You don't need to install uv or any other prerequisite first.**
     This script is served straight from the project's own GitHub Pages site,
     so HTTPS always works. You may also see `https://openjarvis.ai/install.sh`
     referenced in older docs — that domain is community-operated and has had
-    intermittent TLS issues ([#337](https://github.com/codeWithNitish01/OpenUltron/issues/337)).
-    The `codeWithNitish01.github.io` URL above is the canonical one.
+    intermittent TLS issues ([#337](https://github.com/Joshuamathewj2/Surf/issues/337)).
+    The `Joshuamathewj2.github.io` URL above is the canonical one.
 
-About 3 minutes on a typical broadband connection. Type `ultron` to start chatting.
+About 3 minutes on a typical broadband connection. Type `surf` to start chatting.
 
 Before sending any installation analytics, the Bash installer displays a
 dedicated optional-sharing prompt: **Press Enter or Y to consent, or N to
@@ -41,14 +44,14 @@ cancelled input leaves sharing off. See [Telemetry](../telemetry.md) for details
 | Phase | Step | Where |
 |---|---|---|
 | Foreground | Install `uv` (Python package manager) | `~/.cargo/bin/` or `~/.local/bin/` |
-| Foreground | Clone Ultron repo | `~/.openjarvis/src/` |
+| Foreground | Clone Surf repo | `~/.openjarvis/src/` |
 | Foreground | Create Python 3.11 venv | `~/.openjarvis/.venv/` |
 | Foreground | `uv pip install -e .` (editable install) | venv |
 | Foreground | Install Ollama | system default |
 | Foreground | Start `ollama serve` | systemd-user / launchd / nohup |
 | Foreground | Pull `qwen3.5:2b` (~1.5 GB) | Ollama's model store |
 | Foreground | Write `config.toml` (auto-detected hardware + engine + model) | `~/.openjarvis/config.toml` |
-| Foreground | Symlink `ultron` and `ultron-uninstall` | `~/.local/bin/` |
+| Foreground | Symlink `surf` and `surf-uninstall` | `~/.local/bin/` |
 | Foreground | Add `~/.local/bin` to PATH if missing (with on-screen notice) | `~/.bashrc` or `~/.zshrc` |
 | Background | Install Rust toolchain via rustup | `~/.cargo/` |
 | Background | Build the maturin extension (memory + security features) | venv |
@@ -67,7 +70,7 @@ Re-running the curl line is safe. The installer reads `~/.openjarvis/.state/inst
 
 ## Cloud quick-path
 
-If any of these env vars are set when you install or run `ultron init`, the installer/init proposes cloud as the default and writes the matching provider into `config.toml`:
+If any of these env vars are set when you install or run `surf init`, the installer/init proposes cloud as the default and writes the matching provider into `config.toml`:
 
 - `OPENROUTER_API_KEY`
 - `ANTHROPIC_API_KEY`
@@ -91,34 +94,34 @@ Local-first remains the default when no key is in env. Precedence is OpenRouter 
 | Variable | Default | Purpose |
 |---|---|---|
 | `OPENJARVIS_HOME` | `$HOME/.openjarvis` | Install location. |
-| `OPENJARVIS_REPO_URL` | `https://github.com/codeWithNitish01/OpenUltron.git` | Source repo for the clone step. |
+| `OPENJARVIS_REPO_URL` | `https://github.com/Joshuamathewj2/Surf.git` | Source repo for the clone step. |
 
 ## Uninstall
 
 ```bash
-ultron-uninstall
+surf-uninstall
 ```
 
-Removes `~/.openjarvis/`, `~/.local/bin/ultron`, and `~/.local/bin/ultron-uninstall`. Leaves Ollama, uv, and the Rust toolchain in place (they may be used by other tools); the script prints removal hints.
+Removes `~/.openjarvis/`, `~/.local/bin/surf`, and `~/.local/bin/surf-uninstall`. Leaves Ollama, uv, and the Rust toolchain in place (they may be used by other tools); the script prints removal hints.
 
 ## Updating
 
 ```bash
-ultron self-update
+surf self-update
 ```
 
 Fetches release-tag history, pulls the latest source with a fast-forward-only
-update, and rebuilds Ultron in the Python environment that launched Ultron.
+update, and rebuilds Surf in the Python environment that launched Surf.
 Previously installed extras are preserved. Older shallow installs are repaired
-automatically so `ultron --version` reports a version derived from release tags.
+automatically so `surf --version` reports a version derived from release tags.
 
-Use `ultron self-update --check` to preview the update plan, or `--yes` to skip
+Use `surf self-update --check` to preview the update plan, or `--yes` to skip
 the confirmation prompt. If Git reports a conflict or diverged branch, resolve
 it before retrying; self-update does not reset local changes.
 
 ## Troubleshooting
 
-### "command not found: ultron"
+### "command not found: surf"
 
 `~/.local/bin` isn't on your PATH. Run `source ~/.bashrc` (or `~/.zshrc`) or open a new terminal.
 
@@ -127,7 +130,7 @@ it before retrying; self-update does not reset local changes.
 Rust extension hasn't finished building yet (or failed). Check status:
 
 ```bash
-ultron doctor
+surf doctor
 ```
 
 Manually retry:
@@ -141,7 +144,7 @@ Manually retry:
 Check status and retry:
 
 ```bash
-ultron doctor
+surf doctor
 ~/.openjarvis/.scripts/pull-model.sh qwen3.5:9b
 ```
 
